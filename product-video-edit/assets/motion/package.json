@@ -1,0 +1,11 @@
+{
+  "name": "product-motion-stage",
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "motion": "15.0.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.551"
+  }
+}

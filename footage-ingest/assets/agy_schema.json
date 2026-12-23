@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Footage ingest suggestions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["windows"],
+  "properties": {
+    "windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start",
+          "key",
+          "end",
+          "kind",
+          "tag",
+          "visual",
+          "direction",
+          "note",
+          "person_presence",
+          "screen_people",
+          "visible_language",
+          "market_fit",
+          "market_note",
+          "localization_required"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{16}$"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "key": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["产品动作", "空镜", "弃用"]
+          },
+          "tag": {
+            "type": "string"
+          },
+          "visual": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "person_presence": {
+            "type": "string",
+            "enum": ["NONE", "HANDS", "PARTIAL", "ACTOR", "ON_SCREEN", "UNKNOWN"]
+          },
+          "screen_people": {
+            "type": ["boolean", "null"]
+          },
+          "visible_language": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,15}$"
+          },
+          "market_fit": {
+            "oneOf": [
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "type": "string",
+                  "enum": ["CN", "NA", "EU", "JP", "SEA"]
+                }
+              },
+              {"const": ["GLOBAL"]},
+              {"const": ["REVIEW"]}
+            ]
+          },
+          "market_note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "localization_required": {
+            "type": ["boolean", "null"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品视频剪辑师"
+  short_description: "从实拍和口播选镜，设计动作、动效和声音，独立审片并返工"
+  default_prompt: "用 $product-video-edit 按当前文案和真实素材制作产品短片，自主选择镜头和节奏，实际渲染动效、拟音和混音，审片并修正后交付。"

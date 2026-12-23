@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>素材库 · 分镜目录</title>
+  <style>
+    :root {
+      --bg: #f5f7f5;
+      --surface: #fff;
+      --ink: #172622;
+      --muted: #63756e;
+      --line: #d2ddd6;
+      --accent: #0d665a;
+      --accent-dark: #104c44;
+      --accent-soft: #e8f3ef;
+      --warm: #915220;
+      --danger: #a14b15;
+      --shadow: 0 16px 36px rgba(28, 57, 48, .08);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select { cursor: pointer; }
+    button { border: 0; background: none; }
+    button:hover, a:hover { color: #06776c; }
+    a { color: #066353; text-underline-offset: 4px; }
+    main { width: min(1560px, 100%); margin: auto; padding: 30px 4.2% 44px; }
+    header, nav, .row, .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    header { align-items: end; border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 32px; line-height: 1.3; letter-spacing: .04em; }
+    h1 span { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: .08em; }
+    .tip { margin-top: 9px; color: #576b64; font-size: 13px; }
+    .count { display: flex; gap: 25px; }
+    .count b { display: block; font-size: 25px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .count div { color: #42605a; font-size: 12px; }
+    .count div:first-child { color: #006658; }
+
+    nav { justify-content: flex-start; margin: 19px 0 12px; gap: 7px; }
+    #statusTabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tab { border-radius: 6px; padding: 8px 14px; color: #4d605a; }
+    .tab.on { color: #fff; background: var(--accent-dark); }
+    nav input { width: 310px; max-width: 100%; margin-left: auto; }
+    input, select { min-width: 0; border: 1px solid #cfd8d2; border-radius: 6px; padding: 8px 11px; background: #fff; }
+    select { padding: 7px 10px; }
+    input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 2px solid #6cb5a7; outline-offset: 2px; }
+
+    .filter-panel { padding: 14px 15px 12px; border: 1px solid #d8e0da; border-radius: 10px; background: rgba(255, 255, 255, .7); }
+    .row { justify-content: flex-start; gap: 8px; }
+    .row .result { margin-left: auto; color: #586b65; font-size: 13px; }
+    .story-note { min-height: 1.6em; margin-top: 8px; color: var(--warm); font-size: 12px; }
+    .breakdown { display: grid; gap: 8px; margin-top: 11px; }
+    .breakdown-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .breakdown-label { min-width: 58px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .breakdown-button { padding: 4px 9px; border: 1px solid #d8e2dc; border-radius: 999px; color: #45615a; background: #fff; font-size: 12px; }
+    .breakdown-button:hover, .breakdown-button.on { border-color: #88bbae; color: var(--accent-dark); background: var(--accent-soft); }
+    .note { padding-top: 12px; color: var(--warm); font-size: 13px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 22px 15px; margin: 18px auto 34px; }
+    .card { display: block; min-width: 0; padding: 0; overflow: hidden; text-align: left; }
+    .card:hover img { transform: scale(1.03); }
+    .card:focus-visible { outline: 2px solid #116e64; outline-offset: 2px; }
+    .frame { position: relative; overflow: hidden; aspect-ratio: 4/5; border-radius: 7px; background: #1c2525; }
+    .frame img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .2s; }
+    .frame small { position: absolute; right: 8px; bottom: 8px; padding: 1px 6px; border-radius: 4px; color: #fff; background: #0e1518d6; font: 12px/1.7 Consolas, monospace; }
+    .frame .batch-tag { top: 8px; right: auto; bottom: auto; left: 8px; color: #eafff9; background: #0b5b50d9; font-family: inherit; }
+    .meta { align-items: baseline; gap: 4px; margin: 8px 1px 3px; flex-wrap: nowrap; }
+    .meta b { overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+    .meta em { color: #226859; font-size: 12px; font-style: normal; white-space: nowrap; }
+    .direction-line, .line, .evidence-line { overflow: hidden; color: #697873; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .direction-line { color: #3b6d63; }
+    .evidence-line { color: #526c63; }
+    .blank { grid-column: 1/-1; padding: 60px 0; color: var(--muted); text-align: center; }
+    .foot { padding-top: 18px; border-top: 1px solid #ccd7cf; color: #60736b; font-size: 13px; }
+
+    dialog { width: min(950px, 95vw); max-height: 94vh; padding: 0; overflow: auto; border: 0; border-radius: 12px; color: inherit; box-shadow: var(--shadow); }
+    dialog::backdrop { background: #0a1213bb; }
+    .modal { display: grid; grid-template-columns: 52% 48%; background: #fff; }
+    video { display: block; width: 100%; height: min(78vh, 720px); background: #101517; }
+    .info { min-width: 0; padding: 24px; }
+    .info h2 { margin: 23px 0 8px; font-size: 22px; }
+    .info p { margin: 8px 0; }
+    .info > div { word-break: break-word; }
+    .direction-detail { color: var(--accent-dark); font-weight: 700; }
+    .minor { margin-top: 16px; color: var(--muted); font-size: 12px; }
+    .market-evidence { margin-top: 7px; padding: 10px 11px; border: 1px solid #d9e6df; border-radius: 7px; color: #385b51; background: #f5faf7; font-size: 12px; line-height: 1.75; white-space: pre-line; }
+    .path { margin: 7px 0; padding: 11px; border-radius: 6px; background: #f5f6f3; font: 13px/1.7 Consolas, monospace; word-break: break-all; }
+    .copy { padding: 6px 12px; border-radius: 5px; color: #fff; background: var(--accent-dark); }
+    .copy:hover { color: #c7ffd8; }
+    .close { font-size: 22px; line-height: 1; }
+    #error { color: var(--danger); }
+
+    @media (max-width: 730px) {
+      main { padding: 22px 4% 38px; }
+      h1 { font-size: 27px; }
+      .count { gap: 17px; }
+      .count b { font-size: 21px; }
+      nav { gap: 3px; margin: 12px 0; }
+      .tab { padding: 6px 9px; font-size: 13px; }
+      nav input { width: 100%; margin-top: 8px; }
+      .row select { flex: 1 1 145px; font-size: 13px; }
+      .row #clear { flex: 0 0 auto; }
+      .row .result { width: 100%; margin-left: 0; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
+      .modal { display: block; }
+      video { height: 42vh; }
+      .info { padding: 14px 18px; }
+      .info h2 { margin-top: 8px; }
+      .meta b { font-size: 14px; }
+      .meta em { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>素材库 · 分镜目录<span id="subtitle"></span></h1>
+        <div class="tip">离线浏览　·　默认只显示可用分镜　·　按库根目录下的相对路径播放</div>
+      </div>
+      <div class="count" id="counts" aria-label="动态统计"></div>
+    </header>
+
+    <nav aria-label="素材状态">
+      <div id="statusTabs"></div>
+      <input id="q" type="search" placeholder="搜索批次、方向、产品、标签或原片名" aria-label="搜索">
+    </nav>
+
+    <section class="filter-panel">
+      <div class="row">
+        <select id="story" aria-label="选题索引"><option value="">全部选题</option></select>
+        <select id="market" aria-label="适用市场"><option value="">全部市场</option></select>
+        <select id="person" aria-label="人物出现"><option value="">全部人物</option></select>
+        <select id="screenPeople" aria-label="屏幕或照片人物"><option value="">屏幕/照片人物不限</option></select>
+        <select id="scope" aria-label="使用范围"><option value="">全部使用范围</option></select>
+        <select id="batch" aria-label="批次"><option value="">全部批次</option></select>
+        <select id="direction" aria-label="内容方向"><option value="">全部内容方向</option></select>
+        <select id="product" aria-label="产品或品类"><option value="">全部产品/品类</option></select>
+        <select id="kind" aria-label="镜头类型"><option value="">全部类型</option></select>
+        <select id="orientation" aria-label="画幅"><option value="">全部画幅</option></select>
+        <select id="length" aria-label="最短时长"><option value="0">不限时长</option><option value="2000">至少 2 秒</option><option value="3000">至少 3 秒</option><option value="5000">至少 5 秒</option></select>
+        <button id="clear" type="button">重置</button>
+        <span id="result" class="result"></span>
+      </div>
+      <div id="storyNote" class="story-note" aria-live="polite"></div>
+      <div id="breakdown" class="breakdown" aria-label="批次和内容方向动态统计"></div>
+    </section>
+
+    <div class="note" id="warning" hidden></div>
+    <section id="gallery" class="grid" aria-live="polite"></section>
+    <div class="foot">点击画面播放分镜。路径仅使用库根目录下的安全相对路径；素材授权、型号和屏幕内容仍需按生产批次复核。</div>
+  </main>
+
+  <dialog id="view">
+    <div class="modal">
+      <video id="movie" controls muted playsinline loop></video>
+      <div class="info">
+        <div class="row"><b id="pill"></b><span></span><button class="close" id="close" type="button" aria-label="关闭">×</button></div>
+        <h2 id="name"></h2>
+        <p id="directionDetail" class="direction-detail"></p>
+        <p id="description"></p>
+        <p id="warningDetail" class="note"></p>
+        <div class="minor" id="meta"></div>
+        <div class="minor" id="timeline"></div>
+        <div class="minor">市场证据与来源</div>
+        <div id="marketEvidence" class="market-evidence"></div>
+        <div class="minor">原始来源</div>
+        <div id="source"></div>
+        <div class="minor">相对路径</div>
+        <div id="path" class="path"></div>
+        <div class="row"><button id="copy" class="copy" type="button">复制路径</button><a id="open" target="_blank" rel="noopener">打开视频 ↗</a></div>
+        <p id="error" hidden></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script id="clips" type="application/json">@@DATA@@</script>
+  <script id="stories-data" type="application/json">@@STORIES@@</script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmt = (ms) => (Number(ms || 0) / 1000).toFixed(2) + 's';
+    const sec = (ms) => (Number(ms || 0) / 1000).toFixed(3) + ' 秒';
+    const text = (value, fallback = '') => value === undefined || value === null || String(value).trim() === '' ? fallback : String(value);
+    const field = (item, name, fallback = '') => text(item[name], fallback);
+    const batchOf = (item) => field(item, 'batch', '未标注批次');
+    const directionOf = (item) => field(item, 'direction', '未标注方向');
+    const orientationOf = (item) => field(item, 'orientation', '未标注');
+    const MARKET_CODES = ['CN', 'NA', 'EU', 'JP', 'SEA'];
+    const MARKET_LABELS = { CN: '中国', NA: '北美', EU: '欧洲', JP: '日本', SEA: '东南亚', GLOBAL: '通用', REVIEW: '待审' };
+    const PERSON_LABELS = { NONE: '无人', HANDS: '仅手部', PARTIAL: '局部人物', ACTOR: '完整人物', ON_SCREEN: '屏幕人物', UNKNOWN: '未知' };
+    const LANGUAGE_LABELS = { NONE: '无文字', ZH: '中文', EN: '英文', JA: '日文', MIXED: '多种语言', UNKNOWN: '未知' };
+    const SCOPE_LABELS = { APPROVED: '已批准', PENDING: '待审核', RESTRICTED: '受限', UNKNOWN: '未标注' };
+    const unique = (values) => [...new Set(values.map((value) => text(value)))];
+    const arrayField = (item, name) => Array.isArray(item[name]) ? item[name].map((value) => String(value).trim()).filter(Boolean) : [];
+    const eligibleMarkets = (item) => arrayField(item, 'eligible_markets');
+    const marketFit = (item) => arrayField(item, 'market_fit');
+    const personOf = (item) => field(item, 'person_presence', 'UNKNOWN').toUpperCase();
+    const scopeOf = (item) => field(item, 'usage_scope', 'UNKNOWN').toUpperCase();
+    const screenPeopleOf = (item) => item.screen_people === true ? 'YES' : item.screen_people === false ? 'NO' : 'UNKNOWN';
+    const marketName = (code) => MARKET_LABELS[code] ? `${code} · ${MARKET_LABELS[code]}` : code;
+    const marketList = (values) => values.length ? values.map(marketName).join('、') : '无';
+    const marketAvailability = (item) => eligibleMarkets(item).length ? marketList(eligibleMarkets(item)) : '未放行';
+    const personName = (code) => PERSON_LABELS[code] || code || '未知';
+    const languageName = (code) => LANGUAGE_LABELS[code] || code || '未知';
+    const scopeName = (code) => SCOPE_LABELS[code] || code || '未标注';
+    const localizationName = (item) => item.localization_required === true ? '需要' : item.localization_required === false ? '不需要' : '未标注';
+    const parseJson = (id, fallback) => {
+      try {
+        const value = JSON.parse($(id).textContent.trim() || JSON.stringify(fallback));
+        return value && typeof value === 'object' ? value : fallback;
+      } catch (_) { return fallback; }
+    };
+
+    const list = parseJson('clips', []);
+    const stories = parseJson('stories-data', {});
+    const stateNames = unique(list.map((item) => field(item, 'status')));
+    const states = stateNames.includes('可用') ? ['可用', ...stateNames.filter((name) => name !== '可用')] : stateNames;
+    let state = states[0] || '可用';
+    let activeStory = '';
+
+    function storyData() {
+      const value = stories[activeStory];
+      return value && Array.isArray(value.ids) ? value : null;
+    }
+    function storyIds() {
+      const value = storyData();
+      return value ? new Set(value.ids.map((id) => String(id))) : null;
+    }
+    function marketMatches(item, selected = value('market')) {
+      if (!selected) return true;
+      if (selected === 'generic') return marketFit(item).includes('GLOBAL') && MARKET_CODES.every(code => eligibleMarkets(item).includes(code));
+      if (selected === 'unapproved') return eligibleMarkets(item).length === 0;
+      return eligibleMarkets(item).includes(selected);
+    }
+    function queryTerms() { return $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean); }
+    function queryMatch(item) {
+      const haystack = [item.status, batchOf(item), directionOf(item), item.category, item.tag, item.kind, item.description, item.note, item.exposure, item.source, item.id, item.source_market, item.source_channel, marketFit(item).join(' '), eligibleMarkets(item).join(' '), item.market_note, personOf(item), item.visible_language, scopeOf(item)].join(' ').toLowerCase();
+      return queryTerms().every((term) => haystack.includes(term));
+    }
+    function value(id) { return $(id).value; }
+    function matches(item, skip = '') {
+      const ids = storyIds();
+      if (skip !== 'story' && ids && !ids.has(String(item.id))) return false;
+      if (skip !== 'state' && field(item, 'status') !== state) return false;
+      if (skip !== 'market' && !marketMatches(item)) return false;
+      if (skip !== 'person' && value('person') && personOf(item) !== value('person')) return false;
+      if (skip !== 'screenPeople' && value('screenPeople') && screenPeopleOf(item) !== value('screenPeople')) return false;
+      if (skip !== 'scope' && value('scope') && scopeOf(item) !== value('scope')) return false;
+      if (skip !== 'batch' && value('batch') && batchOf(item) !== value('batch')) return false;
+      if (skip !== 'direction' && value('direction') && directionOf(item) !== value('direction')) return false;
+      if (skip !== 'product' && value('product') && field(item, 'category', '未标注产品/品类') !== value('product')) return false;
+      if (skip !== 'kind' && value('kind') && field(item, 'kind', '未标注类型') !== value('kind')) return false;
+      if (skip !== 'orientation' && value('orientation') && orientationOf(item) !== value('orientation')) return false;
+      if (skip !== 'length' && Number(item.ms || 0) < Number(value('length') || 0)) return false;
+      if (skip !== 'q' && !queryMatch(item)) return false;
+      return true;
+    }
+    function elem(tag, content = '', cls = '') {
+      const node = document.createElement(tag);
+      node.textContent = text(content);
+      if (cls) node.className = cls;
+      return node;
+    }
+    function set(id, content) { $(id).textContent = text(content); }
+
+    function renderStories() {
+      const select = $('story');
+      const previous = activeStory;
+      const entries = Object.entries(stories).filter(([, item]) => item && Array.isArray(item.ids));
+      select.replaceChildren(new Option(entries.length ? '全部选题' : '暂无推荐选题', ''));
+      entries.forEach(([name, item]) => select.appendChild(new Option(`${name} · ${item.ids.length}`, name)));
+      activeStory = entries.some(([name]) => name === previous) ? previous : '';
+      select.value = activeStory;
+      select.disabled = !entries.length;
+    }
+
+    function renderStats() {
+      const usable = list.filter((item) => field(item, 'status') === '可用');
+      const blocks = [
+        [usable.length, '可用分镜'],
+        [new Set(usable.map((item) => field(item, 'source'))).size, '可用来源'],
+        [new Set(usable.map(directionOf)).size, '内容方向'],
+        [list.length, '全部分镜']
+      ];
+      $('counts').replaceChildren(...blocks.map(([number, label]) => {
+        const block = elem('div');
+        block.append(elem('b', number), label);
+        return block;
+      }));
+      $('subtitle').textContent = `${list.length} 个镜头 · ${new Set(list.map((item) => field(item, 'source'))).size} 条已出片原片`;
+    }
+
+    function renderStatuses() {
+      $('statusTabs').replaceChildren(...states.map((name) => {
+        const button = elem('button', `${name}  ${list.filter((item) => field(item, 'status') === name).length}`, 'tab');
+        button.type = 'button';
+        button.classList.toggle('on', name === state);
+        button.setAttribute('aria-pressed', String(name === state));
+        button.onclick = () => { state = name; draw(); };
+        return button;
+      }));
+    }
+
+    function renderSelect(id, placeholder, values) {
+      const select = $(id);
+      const previous = select.value;
+      select.replaceChildren(new Option(placeholder, ''));
+      const label = {person: personName, screenPeople: v => ({YES:'屏幕或照片有人', NO:'屏幕或照片无人', UNKNOWN:'屏幕人物待核'})[v], scope: scopeName}[id];
+      values.forEach((item) => select.appendChild(new Option(label ? label(item) : item, item)));
+      select.value = values.includes(previous) ? previous : '';
+    }
+
+    function renderMarketSelect() {
+      const select = $('market');
+      const previous = select.value;
+      const candidates = list.filter((item) => matches(item, 'market'));
+      const codes = unique(candidates.flatMap(eligibleMarkets));
+      const ordered = [...MARKET_CODES.filter((code) => codes.includes(code)), ...codes.filter((code) => !MARKET_CODES.includes(code))];
+      const options = ordered.map((code) => [code, `${marketName(code)} · ${candidates.filter((item) => eligibleMarkets(item).includes(code)).length}`]);
+      const universal = candidates.filter((item) => marketMatches(item, 'generic')).length;
+      if (universal) options.push(['generic', `通用（GLOBAL） · ${universal}`]);
+      if (candidates.some((item) => eligibleMarkets(item).length === 0)) options.push(['unapproved', `未放行 · ${candidates.filter((item) => eligibleMarkets(item).length === 0).length}`]);
+      // 搜索或切换选题后即使结果为零也保留市场条件，避免悄悄混入其他市场。
+      if (previous && !options.some(([code]) => code === previous)) {
+        const name = previous === 'generic' ? '通用（GLOBAL）' : previous === 'unapproved' ? '未放行' : marketName(previous);
+        options.push([previous, `${name} · 0`]);
+      }
+      select.replaceChildren(new Option('全部市场', ''));
+      options.forEach(([code, label]) => select.appendChild(new Option(label, code)));
+      select.value = options.some(([code]) => code === previous) ? previous : '';
+    }
+
+    function refreshFilters() {
+      renderMarketSelect();
+      const configs = [
+        ['person', '全部人物', personOf],
+        ['screenPeople', '屏幕/照片人物不限', screenPeopleOf],
+        ['scope', '全部使用范围', scopeOf],
+        ['batch', '全部批次', batchOf],
+        ['direction', '全部内容方向', directionOf],
+        ['product', '全部产品/品类', (item) => field(item, 'category', '未标注产品/品类')],
+        ['kind', '全部类型', (item) => field(item, 'kind', '未标注类型')],
+        ['orientation', '全部画幅', orientationOf]
+      ];
+      for (let pass = 0; pass < 2; pass += 1) {
+        configs.forEach(([id, placeholder, getter]) => {
+          const options = unique(list.filter((item) => matches(item, id)).map(getter));
+          renderSelect(id, placeholder, options);
+        });
+      }
+    }
+
+    function renderBreakdown() {
+      const groups = [['批次', 'batch', batchOf], ['内容方向', 'direction', directionOf]];
+      $('breakdown').replaceChildren(...groups.map(([label, key, getter]) => {
+        const group = elem('div', '', 'breakdown-group');
+        group.append(elem('span', label, 'breakdown-label'));
+        unique(list.filter(item => matches(item,key)).map(getter)).forEach((name) => {
+          const items = list.filter((item) => matches(item, key) && getter(item) === name);
+          const button = elem('button', `${name}  ${items.length}`, 'breakdown-button');
+          button.type = 'button';
+          button.classList.toggle('on', value(key) === name);
+          button.setAttribute('aria-pressed', String(value(key) === name));
+          button.title = '点击筛选，再次点击取消';
+          button.onclick = () => { $(key).value = value(key) === name ? '' : name; draw(); };
+          group.append(button);
+        });
+        return group;
+      }));
+    }
+
+    function marketEvidence(item) {
+      const fit = marketFit(item);
+      const note = field(item, 'market_note');
+      return [
+        `来源市场：${field(item, 'source_market', '未标注')}　·　来源渠道：${field(item, 'source_channel', '未标注')}`,
+        `市场判定：${fit.length ? fit.map(marketName).join('、') : '未标注'}`,
+        `实际放行：${marketAvailability(item)}　（具体市场仅以 eligible_markets 为准）`,
+        `使用范围：${scopeName(scopeOf(item))}　·　本地化：${localizationName(item)}`,
+        `人物：${personName(personOf(item))}　·　屏幕/照片人物：${screenPeopleOf(item) === 'YES' ? '有' : screenPeopleOf(item) === 'NO' ? '无' : '未知'}　·　可见语言：${languageName(field(item, 'visible_language', 'UNKNOWN').toUpperCase())}`,
+        note ? `市场备注：${note}` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    function safeRelativeUrl(item) {
+      const raw = field(item, 'relative').trim().replaceAll('\\', '/');
+      if (!raw || raw.startsWith('/') || raw.startsWith('//') || /^[a-z]:/i.test(raw) || /^[a-z][a-z\d+.-]*:/i.test(raw) || raw.split('/').includes('..')) {
+        throw new Error('该素材不是库根目录下的安全相对路径');
+      }
+      return { raw, url: new URL(raw.split("/").map(encodeURIComponent).join("/"), document.baseURI).href };
+    }
+
+    function show(item) {
+      set('name', item.tag);
+      set('directionDetail', '内容方向　' + directionOf(item));
+      set('description', item.description);
+      set('warningDetail', item.note);
+      $('warningDetail').hidden = !item.note;
+      set('pill', [item.status, batchOf(item), item.category, item.kind, orientationOf(item), item.exposure].filter(Boolean).join('  ·  '));
+      set('meta', `${item.width || '—'} × ${item.height || '—'}　/　${fmt(item.ms)}　/　${item.fps || '—'} fps　/　ID ${field(item, 'id', '—')}`);
+      set('timeline', `原片区间　${sec(item.start)} – ${sec(item.end)}　·　关键帧 ${sec(item.key)}`);
+      set('marketEvidence', marketEvidence(item));
+      set('source', item.source);
+      set('path', item.relative);
+      set('error', '');
+      $('error').hidden = true;
+      $('open').hidden = false;
+      let media;
+      try {
+        media = safeRelativeUrl(item);
+        $('open').href = media.url;
+        $('movie').poster = 'data:image/jpeg;base64,' + field(item, 'image');
+        $('movie').src = media.url;
+      } catch (error) {
+        $('open').hidden = true;
+        set('error', error.message + '，请将页面放在素材库根目录后再试。');
+        $('error').hidden = false;
+        $('movie').removeAttribute('src');
+      }
+      $('view').showModal();
+      $('movie').play().catch(() => { if ($('movie').error) $('error').hidden = false; });
+    }
+
+    function draw() {
+      renderStatuses();
+      refreshFilters();
+      renderBreakdown();
+      const shown = list.filter((item) => matches(item));
+      const seconds = shown.reduce((sum, item) => sum + Number(item.ms || 0), 0) / 1000;
+      $('warning').hidden = state === '可用';
+      $('warning').textContent = '当前状态已排除在自动混剪清单之外。点开查看原因。';
+      $('result').textContent = `${shown.length} 段　·　${seconds.toFixed(1)} 秒`;
+      const story = storyData();
+      $('storyNote').textContent = story ? text(story.note) : '';
+      const gallery = $('gallery');
+      gallery.replaceChildren();
+
+      if (story) shown.sort((a,b) => story.ids.indexOf(a.id) - story.ids.indexOf(b.id));
+      shown.forEach((item) => {
+        const card = elem('button', '', 'card');
+        card.type = 'button';
+        const frame = elem('div', '', 'frame');
+        const image = new Image();
+        image.alt = field(item, 'tag', '分镜画面');
+        image.loading = 'lazy';
+        image.src = 'data:image/jpeg;base64,' + field(item, 'image');
+        frame.append(image, elem('small', fmt(item.ms)), elem('small', batchOf(item), 'batch-tag'));
+        const meta = elem('div', '', 'meta');
+        meta.append(elem('b', item.tag), elem('em', item.category));
+        const source = field(item, 'source');
+        const fileName = source.split('/').pop().split('\\').pop().split('.')[0];
+        card.title = field(item, 'description');
+        card.append(frame, meta, elem('div', directionOf(item), 'direction-line'), elem('div', `市场 ${marketAvailability(item)}　·　来源 ${field(item, 'source_market', '未标注')} / ${field(item, 'source_channel', '未标注')}`, 'evidence-line'), elem('div', `${field(item, 'kind', '未标注类型')} · ${orientationOf(item)} · ${fileName}`, 'line'));
+        card.onclick = () => show(item);
+        gallery.append(card);
+      });
+      if (!shown.length) gallery.append(elem('div', '没有符合条件的分镜，可以换个关键词或重置筛选。', 'blank'));
+    }
+
+    $('story').onchange = () => { activeStory = $('story').value; draw(); };
+    ['q', 'market', 'person', 'screenPeople', 'scope', 'batch', 'direction', 'product', 'kind', 'orientation', 'length'].forEach((id) => $(id).addEventListener('input', draw));
+    $('clear').onclick = () => {
+      $('story').value = '';
+      activeStory = '';
+      ['q', 'market', 'person', 'screenPeople', 'scope', 'batch', 'direction', 'product', 'kind', 'orientation'].forEach((id) => { $(id).value = ''; });
+      $('length').value = '0';
+      state = states.includes('可用') ? '可用' : (states[0] || '可用');
+      draw();
+    };
+    $('copy').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($('path').textContent);
+        set('copy', '已复制');
+      } catch (_) {
+        const range = document.createRange();
+        range.selectNodeContents($('path'));
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        set('copy', '请按 Ctrl+C');
+      }
+    };
+    $('close').onclick = () => $('view').close();
+    $('view').onclick = (event) => { if (event.target === $('view')) $('view').close(); };
+    $('view').onclose = () => { $('movie').pause(); $('movie').removeAttribute('src'); $('movie').load(); };
+    $('movie').onerror = () => { if ($('view').open) { set('error', '视频无法播放，请检查相对路径和文件权限。'); $('error').hidden = false; } };
+
+    renderStories();
+    renderStats();
+    draw();
+  </script>
+</body>
+</html>

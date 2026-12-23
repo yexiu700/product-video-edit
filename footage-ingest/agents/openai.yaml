@@ -1,0 +1,4 @@
+interface:
+  display_name: "拍摄素材清洗入库"
+  short_description: "按市场和产品证据清洗动作与空镜，核对安全切点和场次，反查选题缺口"
+  default_prompt: "使用 $footage-ingest 清洗素材，逐镜核对市场、型号和卖点证据，验收选镜并列出补拍需求。"
