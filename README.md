@@ -1,161 +1,112 @@
-# 产品视频工作流
+# Product Video Edit｜电商产品视频批量剪辑与实拍素材管理
 
-四个可独立使用的 Agent 技能覆盖编导写稿、拍摄素材入库、查询选镜和剪辑审片。内置便携屏与数码相框的产品规则。
+**同一组实拍，换三种开场。剪之前，先看素材能不能证明卖点。**
 
-| 要做的事 | 技能入口 | 主要产出 |
+Product Video Edit 是给短视频编导、剪辑师和跨境电商运营的四个 **Agent Skills**。用自然语言交代产品、市场和交付目标，由 Agent 写分镜，本地脚本从已有素材库里选镜、检查重复、批量出预览，最后逐条审片。
+
+适合做抖音信息流广告、TikTok Shop 带货视频、Instagram Reels、YouTube Shorts 和 Amazon 商品演示。可以只用其中一个技能，也可以把团队的实拍素材一路做成待审成片。
+
+[快速体验](#快速体验) · [交给 Agent 安装](#交给-agent-安装) · [完整操作手册](docs/GUIDE.md) · [批量制作示例](product-video-edit/references/campaign.md)
+
+![便携屏广告分镜示意，前三秒分别从切换窗口的痛点、双屏效果和出差场景切入，后半段共用接线、双屏办公与收纳镜头](docs/openings.svg)
+
+## 一条广告，怎么测三种开头？
+
+假设你要给北美市场做一组便携屏广告。接线、办公、收纳都拍好了，现在要选前三秒。可以把这段需求交给能读取素材、执行命令的 Agent。
+
+> 用已复核的北美竖屏实拍，做 3 版英文便携屏广告。第一版从切窗口的麻烦开始，第二版先给双屏效果，第三版从出差住酒店切入。后半段共用一段双屏办公演示。先列每版首帧、第一句和对应素材，再出带字幕的静音预览。没有合适的镜头就列出要补拍的动作。最后分开汇报预览完成数、审核通过数和缺口。
+
+| 版本 | 第一句英文口播示例 | 编导要找的实拍 |
 | --- | --- | --- |
-| 根据产品事实和目标市场写脚本 | [video-copywriting-playbook](video-copywriting-playbook/SKILL.md) | 国内或海外策略、口播、画面和花字三轨表 |
-| 清洗一批原片，补标市场，找出缺少的动作 | [footage-ingest](footage-ingest/SKILL.md) | 分镜文件、批次索引、P0 复核表、补拍清单 |
-| 按市场、型号、卖点和时长找素材 | [footage-search](footage-search/SKILL.md) | 本地 SQLite 快照、候选与备选、缺镜原因、时间线 CSV |
-| 按口播剪辑，制作动效、混音并审片 | [product-video-edit](product-video-edit/SKILL.md) | 选镜记录、导演稿、成片与审片报告 |
+| A · 痛点提问 | Still switching tabs? | 单屏来回切换表格与会议窗口 |
+| B · 结果先行 | My notes here. The call there. | 一个画面里同时看清笔记和会议窗口 |
+| C · 场景代入 | My hotel desk for the week. | 先交代酒店书桌，再从包里取出便携屏 |
 
-**已有查询快照的同事可以直接跳到 [查询与选镜](#查询与选镜)。** 只用本地实拍做粗剪时，可从[本地选镜](product-video-edit/references/selection.md)开始。该入口独立生成选镜计划，使用统一库时仍需核对市场、版本和卖点证据。
+**改了文案，画面还是一模一样？** 批处理会按时间线检查实际前三秒使用的原片、视觉分组和台词。即使开场只有一秒，也会把进入前三秒的主体镜头算进去。需要固定画面、只测文案时，可切换到[单变量 A/B 模式](product-video-edit/references/diversity.md)。
 
-## 一句话批量制作
+**文案说能跨屏拖动，画面只有两块亮屏？** 两屏都有内容只能说明双屏展示。要证明窗口可以跨屏拖动，需找到同一窗口跨过屏幕边界的连续画面。找不到时，编导可以收窄文案或安排补拍。[查看卖点和选镜规则](footage-search/references/edit.md)
 
-将四个技能并排放好，配置已复核的素材库后，可以直接对能读写文件和执行命令的多模态 Agent 说
+## 团队可以从哪一步开始？
 
-> 用国内竖屏实拍做 6 条便携屏广告，各换一个创意方向和前三秒，主体可以复用。先沿用已有合格镜头，接着上次进度做。分别告诉我出了几条、过审几条、其余卡在哪里。
-
-Agent 根据需求、实拍和产品事实写候选。当前项目没有固定镜数、台词或产品模板。只要求策划时生成分镜和缺口清单。要求制作时，Agent 接着做带字幕的静音预览，有对应配音和包装环境则生成待审成片。独立审片通过后才计入可交付数量。
-
-| 入口 | 作用 |
-| --- | --- |
-| [三秒开场](video-copywriting-playbook/references/openings.md) | 当前 Agent 写不同角度的开场，按首帧意图、动作落点、语速和实拍证据筛选 |
-| [统一 Storyboard 和命令](product-video-edit/references/campaign.md) | 只写一次共用主体。从同一份分镜生成时间线、字幕、导演稿和实拍底片 |
-| [批次差异](product-video-edit/references/diversity.md) | 比较实际前三秒来源、画面、台词和方向，显示落选原因。可选单变量实验 |
-| [生产脚本](product-video-edit/scripts/campaign.py) | 支持按版本续做、复用逐镜缓存、损坏检测、局部重做和汇总审核 |
-
-保持旧单条工作流可用。批处理依赖本仓库同版 `footage-search` 和 `product-video-edit` 并排放置。预览使用带 `libass`、`libx264` 的 FFmpeg 及对应语言字体，无需模型密钥或 Node.js。工作目录放在仓库外，项目数据库、路径、脚本、客户事实、审片记录、素材和渲染结果都留在本地。
-
-设计参考了 [ecommerce-video-skills 的开场思路](https://github.com/xianyu110/ecommerce-video-skills/blob/ade4c5914f9278a071c15f9a1f8da12cc6ce8181/skills/hook-3s-script/SKILL.md)与[分镜交接](https://github.com/xianyu110/ecommerce-video-skills/blob/ade4c5914f9278a071c15f9a1f8da12cc6ce8181/skills/selling-point-storyboard/SKILL.md)。实现沿用本项目的素材证据、选镜、时间线和交付检查，无需另装参考仓库。
-
-## 从编导到交付
-
-从[编导交接示例](video-copywriting-playbook/references/production.md)开始。每个意群分别写口播、实际画面任务、花字、声音提示和衔接方式。实录时长确定后，把整份意群交给查询工具。三个阶段各有自己的通过条件。
-
-| 阶段 | P0 检查 | 遇到问题时 |
+| 你手上有什么 | 直接使用 | 能拿到什么 |
 | --- | --- | --- |
-| 清洗 | [屏幕画质](footage-ingest/references/screen-qc.md)预检过曝、亮度跳变、横纹和细密纹理。复核时记录[入镜和出镜状态](footage-ingest/references/physical.md) | 限定情境展示、换片或回原片重选 |
-| 选镜 | [全片分配](footage-search/references/edit.md)优先覆盖最多意群，保留稀缺镜头。[衔接检查](footage-search/references/continuity.md)比较物体状态和三轨形成的承诺 | 查组合占用、跳变和证据缺口，再判断是否补拍 |
-| 剪辑 | [审核表](product-video-edit/references/handoff.md)绑定实际时间线和成片。[独立盲审](product-video-edit/references/blind-review.md)先看前三秒，再看有声版和静音版 | 初看者和主创分开作答，未答保持待审，返工后重新核对版本 |
+| 产品资料、目标市场，还没写脚本 | [编导写稿 · video-copywriting-playbook](video-copywriting-playbook/SKILL.md) | [国内](video-copywriting-playbook/references/domestic-route.md)或[海外](video-copywriting-playbook/references/overseas-route.md)开场，口播、画面、花字三轨表 |
+| 一批相机原片，文件名看不出拍了什么 | [素材入库 · footage-ingest](footage-ingest/SKILL.md) | 分镜、预览、去重记录、画质复核表和补拍清单 |
+| 已经有素材库，要给每句口播配画面 | [素材检索 · footage-search](footage-search/SKILL.md) | 按市场、型号、卖点和时长选出的候选、备选、缺镜原因及时间线 |
+| 已确定分镜，要批量试剪和交付 | [剪辑审片 · product-video-edit](product-video-edit/SKILL.md) | 无字底片、带字幕预览、包装成片、独立审片包和交付报告 |
 
-**覆盖率只说明选到了多少镜头。** 旧库缺失的物理状态和屏区检查保留为未知，无需重切原片。补标后刷新本地库才能按新字段筛选。程序不会自动验证观察者是否看过视频。
+只有本地几个视频文件？从[本地选镜与粗剪](product-video-edit/references/selection.md)开始，先看多帧接触表，标出动作和结果，再按帧选段。无需先搭共享库。
 
-## 安装与迁移
+## 快速体验
 
-以下示例使用 PowerShell，均从仓库根目录运行。各技能的 `SKILL.md` 示例从各自的技能目录运行。macOS 和 Linux 可用 `python3`，按当前终端调整路径及环境变量。
+准备 Git 和 Python 3.10+，在终端执行下面三行。这个例子不需要原片、数据库、FFmpeg 或模型密钥。
 
-```powershell
+```sh
 git clone https://github.com/yexiu700/product-video-edit.git
-Set-Location product-video-edit
+cd product-video-edit
+python -X utf8 product-video-edit/scripts/campaign.py brief "用竖屏实拍做一组面向北美的便携屏广告，测试三种开场，后半段共用双屏办公演示" --count 3 --market NA --language en --category 便携屏
 ```
 
-- **Codex** 将根目录下的 `video-copywriting-playbook`、`footage-ingest`、`footage-search`、`product-video-edit` 四个文件夹并排复制到 `$CODEX_HOME/skills`，默认位置为 `~/.codex/skills`。复制前先检查是否已有同名版本。保留每个目录下的脚本、资源和说明。
-- **其他 Agent** 让具备文件读写与命令执行能力的 Agent 读取相应的 `SKILL.md`。也可以直接运行下方命令。需要看画面、听声音的环节，应由有相应能力的 Agent 或人工复核。
-- **数据单独交接** 仓库包含[产品事实快照](footage-ingest/assets/product_facts.json)和飞书来源链接。阅读原文需要相应权限。拍摄原片、分镜库、查询数据库、历史记录和本机配置均需另外准备。建议把项目文件放在仓库以外。
+终端会打印一份 JSON 编导任务卡。找到 `route` 确认海外路线，把 `agent_prompt` 和已核实的产品资料一起交给 Agent。这里的 `3` 是让编导构思的开场候选数。真正制作时，用 `target_count` 指定目标条数。
 
-| 使用范围 | 所需环境 |
+- **想先验证工具**　按[本地自测](docs/GUIDE.md#不接共享盘也能自测)生成测试素材，走一遍切片、建库和查询。
+- **已经有素材库**　从[查询与选镜](docs/GUIDE.md#查询与选镜)开始，使用本地 SQLite 快照筛选。
+- **准备批量剪片**　参考[批次分镜样例](product-video-edit/references/campaign.md)，把开场和共用主体写进同一份 `campaign.json`。
+
+## 交给 Agent 安装
+
+把以下内容复制给有本机终端权限的 Codex 或其他支持技能文件的 Agent。
+
+```text
+请安装 https://github.com/yexiu700/product-video-edit 里的四个技能。
+先检查本机已有版本和当前客户端技能目录，保留本地修改，避免覆盖同名技能。
+将 video-copywriting-playbook、footage-ingest、footage-search、product-video-edit
+四个子目录并排安装，保留各自的 SKILL.md、scripts、assets 和 references。
+检查 Python 3.10+、ffmpeg 和 ffprobe。先运行 README 的 brief 示例，
+确认返回英文海外路线和 3 个开场候选的编导任务卡。
+先不接生产库、不上传素材、不调用付费模型。按我需要的剪辑阶段列出缺失依赖。
+最后告诉我安装位置、验证结果和第一条可直接使用的指令。
+```
+
+| 要用到的能力 | 需要准备 |
 | --- | --- |
-| 检索已有快照 | Python 3.10+，查询使用标准库 |
-| 清洗、切片与自测 | 另需带 `libx264` 且支持 `-fps_mode` 的 FFmpeg，确保 `ffmpeg` 和 `ffprobe` 在 PATH 中 |
-| 本地选镜、画面跟踪、声音处理和审片 | 在项目 Python 环境执行 `python -m pip install numpy scipy opencv-python`，准备 FFmpeg 和 ffprobe |
-| Motion 与 Remotion 渲染 | 另需 Node.js、npm 和可用的 Chrome。首次通过 `--install` 初始化项目运行目录，见[动效运行](product-video-edit/references/motion.md) |
-| 按需扩展 | [agy 辅助标注](footage-ingest/references/agy.md)需单独登录并获得外部处理授权。[本地 MCP](footage-search/references/mcp.md)通过 stdio 调用，无需开放端口 |
+| 生成任务卡、查询已有快照 | Python 3.10+ |
+| 实拍切片、带字幕的静音预览 | FFmpeg、ffprobe、对应语言字体。预览需支持 libx264 和 libass |
+| 本地画面分析、跟踪、音频处理 | NumPy、SciPy、OpenCV |
+| 动效和正式包装 | 同版配音、Node.js、npm、Chrome 和已初始化的 [Remotion 环境](product-video-edit/references/motion.md) |
 
-## 不接共享盘也能自测
+[安装与迁移](docs/GUIDE.md#安装与迁移) · [本地 MCP 接入](footage-search/references/mcp.md) · [素材清洗与入库](docs/GUIDE.md#清洗与入库)
 
-下面的命令生成合成视频，在系统临时目录中完成入库、换路径验证、P0 规则测试和建库。每次使用新目录，保留结果供检查。全程无需模型额度。
+## 运营怎么核对交付？
 
-```powershell
-$demo = Join-Path ([IO.Path]::GetTempPath()) ("footage-" + [guid]::NewGuid().ToString("N"))
-$testDb = Join-Path $demo "db/library.sqlite3"
-python -X utf8 -m unittest discover -s tests -v
-python -X utf8 footage-ingest/scripts/ingest.py doctor
-python -X utf8 footage-ingest/scripts/selftest.py --work "$demo/ingest"
-python -X utf8 footage-ingest/scripts/p0_selftest.py --work "$demo/p0"
-python -X utf8 footage-search/scripts/search.py --db "$testDb" refresh --library "$demo/ingest/分镜 库"
-python -X utf8 footage-search/scripts/search.py --db "$testDb" stats
-```
+批次中断后可以续做，也可以只改一个版本的开头。查看 [`campaign.py report`](product-video-edit/references/campaign.md#续做与验收) 时，先确认当前是预览还是正式渲染阶段，再看三个数字。
 
-单元测试会跳过未指定专用快照的高铁实库用例。两个自检应分别显示通过。最后的统计应有 **3 条原片、4 个分镜、2 个待复核、0 个可直接选用**。P0 自检使用独立样本，未向这个演示库提交复核表，因此基础切片不会自动进入剪辑候选。
+| 字段 | 回答的问题 |
+| --- | --- |
+| `counts.completed` | 这一阶段实际做完了几条？ |
+| `counts.approved` | 其中有几条通过交付审核？ |
+| `counts.approval_shortfall` | 离本批交付目标还差几条？ |
 
-## 清洗与入库
+例如目标 6 条，正式渲染完成 6 条，只有 4 条通过审核，可交付数就是 **4 条**。独立审片人先看前三秒，再看有声版与静音版。重新剪过的版本需要重新验证。[查看独立盲审](product-video-edit/references/blind-review.md) · [查看交付检查](product-video-edit/references/handoff.md)
 
-以一批便携屏为例。将原片目录、工作目录和目标库改为实际路径，三者相互独立。原片只读，分批处理时使用新的批次名和工作目录。
+## 常见问题
 
-```powershell
-$job = "D:/视频工作/便携屏01"
-$library = "Z:/分镜素材（已清洗）"
-python -X utf8 footage-ingest/scripts/ingest.py init --job "$job" --source "X:/原片/便携屏" --library "$library" --batch "便携屏01" --category "便携屏" --count 20
-python -X utf8 footage-ingest/scripts/ingest.py scan --job "$job" --preview 40
-```
+**可以直接用一句话生成产品广告吗？**
 
-1. 按[清洗步骤](footage-ingest/SKILL.md)查看预览，编写 `picks.jsonl`。用 `prepare` 去重并生成代理，用 `draft` 生成草稿。看过画面后按[复核字段](footage-ingest/references/review.md)写入 `cuts.jsonl`，再执行 `render`。
-2. 按 [P0 复核与反向验收](footage-ingest/references/p0.md)核实型号、卖点与禁用项、动作标签、安全切点、场次连续性、淘汰与挽救。保存独立复核表。目录只记录来源，[市场适用性](footage-ingest/references/market.md)按实际画面和授权判断。
-3. `publish --job "$job"` 只做预检。获准写入目标库后再加 `--apply`，随后运行 `verify --job "$job"`。同一个共享库一次发布一个批次。基础库与 P0 复核表分开交接。
+可以用一句话发起任务。Agent 负责构思和写分镜，批处理从你提供的实拍中选段。仓库不含拍摄原片、生产数据库、客户配音或成片。缺镜头时会报告缺口，成片仍需人工或独立审片人复核。
 
-由维护人从已发布的分镜库和已核记录生成本地快照。下面的 `reviews.jsonl` 应指向实际复核表。有旧库市场补标或预览时，按[刷新与迁移](footage-search/references/library.md)传入对应的全量明细。
+**海外投放能按市场选素材吗？**
 
-```powershell
-python -X utf8 footage-search/scripts/search.py --db "D:/素材查询数据/library.sqlite3" refresh --library "$library" --reviews "D:/视频工作/便携屏01/reviews.jsonl"
-```
+支持国内 `CN`、北美 `NA`、欧洲 `EU`、日本 `JP` 和东南亚 `SEA`。可进一步筛选画幅、可见文字语言、是否有人物等条件。市场标签用于初筛，投放前仍需核对画面、当地表达和素材授权。
 
-## 查询与选镜
+**只能用于便携屏和数码相框吗？**
 
-将快照放在本机。离线查询只需设置 `FOOTAGE_DB`，回看和交付时再设置 `FOOTAGE_LIBRARY` 指向当前电脑挂载的分镜库根目录。多人使用时各自读取本地快照，避免并发写入同一个共享 SQLite 文件。
+这两类有内置产品规则。其他品类可先用编导写稿和本地选镜。要按具体卖点批量匹配，请补充对应的产品事实、镜头标签和经过复核的素材。
 
-```powershell
-$env:FOOTAGE_DB = "D:/素材查询数据/library.sqlite3"
-$env:FOOTAGE_LIBRARY = "Z:/分镜素材（已清洗）"
-python -X utf8 footage-search/scripts/search.py stats
-python -X utf8 footage-search/scripts/search.py find 出差办公 --category 便携屏 --orientation 竖屏 --market CN --duration-ms 3000 --distinct
-python -X utf8 footage-search/scripts/search.py find --market NA --no-people --languages EN NONE --orientation 竖屏 --duration-ms 3000 --distinct
-python -X utf8 footage-search/scripts/search.py find 手机投屏 --market CN --claim mirror --discover
-```
+**需要调用 AI 或上传原片吗？**
 
-- 英语市场示例按北美 `NA` 初筛，允许英文或无字画面。`--no-people` 同时排除手部、屏内人物及人员状态未知的镜头。指定型号时加 `--model`。
-- 只选 `candidates`。`related` 是待补证线索，零候选表示当前条件下没有已核匹配。双屏有内容只能支持展示，证明窗口跨屏需要 `--claim extend`。更多条件见[卖点与选段规则](footage-search/references/edit.md)。
-- 候选的 `start_ms` 和 `end_ms` 相对分镜文件计时，包含起点、不含终点。回看动作和结果后再定切点。只有成片实际引用后才登记使用。
+本地任务卡、素材查询、批量选镜和静音预览可由脚本执行。创作和画面复核可以由人或具备相应能力的 Agent 完成。接入[外部辅助标注](footage-ingest/references/agy.md)前，需确认素材处理权限和服务费用。
 
-## 从口播到成片
+---
 
-按最终配音的意群时长准备 UTF-8 文件 `D:/视频工作/意群.json`。下面两句用于演示选镜，请根据实录替换时长和重音位置。
-
-```json
-[
-  {"id":"A","text":"出差坐高铁","query":"出差办公","duration_ms":3000,"overlay":"在路上","sound":"车厢环境声"},
-  {"id":"B","text":"双屏办公","query":"双屏办公","claim":"display","duration_ms":3600,"link":"montage","overlay":"两块屏幕","sound":""}
-]
-```
-
-```powershell
-$work = "D:/视频工作"
-python -X utf8 footage-search/scripts/search.py --out "$work/候选.json" match --script "$work/意群.json" --market CN --category 便携屏 --fps 30 --timeline "$work/时间线.csv"
-```
-
-每次使用未占用的输出路径。所有意群都有明确时长、合格镜头且无已知阻断才会生成 CSV。缺镜看 `segments[].gap`，有镜头仍未导出时检查 `p0.issues`。生成后回读媒体，按相同市场和帧率校验。
-
-```powershell
-python -X utf8 product-video-edit/scripts/clips.py check "$work/时间线.csv" --fps 30 --market CN --verify-media
-```
-
-时间线用于[选镜与工程交接](product-video-edit/references/production.md)。按切点组装无烧字的恒帧率底片，准备配音和[导演稿](product-video-edit/references/director.md)。导演稿使用从 0 开始的帧号，需单独编写。先预排，再用新的输出目录渲染。
-
-```powershell
-python -X utf8 product-video-edit/scripts/finish.py "$work/clean.mp4" "$work/brief.json" "$work/预排" --voice "$work/voice.wav" --preflight
-python -X utf8 product-video-edit/scripts/finish.py "$work/clean.mp4" "$work/brief.json" "$work/首版" --voice "$work/voice.wav" --runtime "$work/.motion-runtime" --install
-```
-
-已有运行环境时省略 `--install`。渲染后观看 `首版/render/final.mp4`，检查动作、字幕和卖点证据，单听人声与拟音，再据实填写 `首版/audit/scorecard.json`。脚本校验无法判断口播是否被画面证明。审片出现否决项或低于 85 分时返工。
-
-## 成片交付
-
-在 `finish.py` 渲染命令上加 `--blind-package`，或对已有成片单独运行以下命令。审片包只去除文件名和用户元数据带来的提示，画面、屏幕内容和人声保持可见可听，仍需按素材授权控制访问。
-
-```powershell
-python -X utf8 product-video-edit/scripts/blind_review.py package "$work/首版/render/final.mp4" "$work/独立初看" --run
-python -X utf8 product-video-edit/scripts/blind_review.py verify "$work/独立初看"
-```
-
-首次核验没有独立回答时会返回待审。按[完整交付步骤](product-video-edit/references/handoff.md)填写三轨复核表、独立初看回答及主创意见，回读最终媒体，再用 `delivery.py` 汇总剪辑证据、七项评分和盲审。任何报告绑定的成片版本不同都会阻止交付。
+**Product Video Edit** — Agent skills for e-commerce video editing, footage search and short-form ad production. Test different opening hooks, reuse real product footage, match claims to shots and track which cuts passed review.

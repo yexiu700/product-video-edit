@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+  <title id="title">同一段双屏办公演示，测试三种前三秒开场</title>
+  <desc id="desc">A 版从切换窗口的痛点切入，B 版先展示双屏效果，C 版从出差场景开始。三个版本共用接线、双屏演示和收纳镜头。</desc>
+  <defs>
+    <pattern id="ticks" width="24" height="9" patternUnits="userSpaceOnUse"><path stroke="#637182" d="M1 0v9"/></pattern>
+    <style>
+      text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+      .heading{font-size:25px;font-weight:700;fill:#f7fbff}
+      .code{font:600 17px Consolas,monospace;letter-spacing:1px;fill:#a3b3c6}
+      .hook{fill:#141d2a;font-size:23px;font-weight:700}
+      .track{font-size:22px;fill:#e8eff7;font-weight:600}
+      .icon{fill:none;stroke:currentColor;stroke-width:2.7;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+    <g id="body">
+      <path fill="#253349" d="M0 0h179v74H0zM184 0h267v74H184zM456 0h185v74H456z"/>
+      <g class="icon" color="#a7c2e7" transform="translate(25 17)">
+        <path d="M5 0v10m0 0h14v13a7 7 0 0 1-14 0zm7 20v10m0-38v7M26 21h13m-5-5 5 5-5 5"/>
+        <g transform="translate(190 1)"><rect x="0" y="5" width="28" height="24" rx="2"/><rect x="34" width="30" height="29" rx="2"/><path d="M0 34h28m13-23h16m-16 6h8"/></g>
+        <g transform="translate(458 2)"><rect y="7" width="41" height="28" rx="4"/><path d="M12 7V2h17v5M1 18h39M17 17v5h7v-5"/></g>
+      </g>
+      <g class="track"><text x="83" y="46">接线</text><text x="297" y="46">双屏办公</text><text x="545" y="46">收纳</text></g>
+    </g>
+  </defs>
+  <rect width="1200" height="390" rx="18" fill="#101823"/>
+  <g class="heading"><text x="82" y="46">前三秒 · 换开场</text><text x="532" y="46">后半段 · 共用实拍</text></g>
+  <text x="1159" y="45" text-anchor="end" class="code">STORYBOARD / 03</text>
+  <path fill="url(#ticks)" d="M81 72h1080v9H81z"/>
+  <g transform="translate(0 95)">
+    <text x="30" y="48" class="heading">A</text>
+    <rect x="82" width="426" height="74" rx="5" fill="#ffc288"/>
+    <g transform="translate(105 15)" class="icon" color="#653412"><rect x="1" y="2" width="37" height="30" rx="3"/><rect x="15" y="13" width="38" height="30" fill="#ffc288" rx="3"/><path d="M16 21h36M6 9h23"/></g>
+    <text x="183" y="46" class="hook">痛点提问 · 又在切窗口？</text>
+    <use xlink:href="#body" x="520"/>
+  </g>
+  <g transform="translate(0 183)">
+    <text x="30" y="48" class="heading">B</text>
+    <rect x="82" width="426" height="74" rx="5" fill="#a8e8db"/>
+    <g transform="translate(104 17)" class="icon" color="#174b4c"><rect y="6" width="25" height="26" rx="2"/><rect x="31" y="1" width="27" height="31" rx="2"/><path d="M0 37h25M37 9h14m-14 6h9M6 13h13m-13 6h6"/></g>
+    <text x="183" y="46" class="hook">结果先行 · 两屏同时看</text>
+    <use xlink:href="#body" x="520"/>
+  </g>
+  <g transform="translate(0 271)">
+    <text x="30" y="48" class="heading">C</text>
+    <rect x="82" width="426" height="74" rx="5" fill="#c4b6ff"/>
+    <g transform="translate(107 14)" class="icon" color="#413667"><rect x="2" y="1" width="47" height="44" rx="9"/><path d="M4 33q21-13 43 0M15 29l12-17 11 17"/><circle cx="12" cy="12" r="3"/></g>
+    <text x="183" y="46" class="hook">场景代入 · 出差住酒店</text>
+    <use xlink:href="#body" x="520"/>
+  </g>
+  <path stroke="#f6f784" stroke-width="2.5" d="M514 78v285"/><path fill="#f6f784" d="M505 66h18v12l-9 9-9-9z"/>
+  <text x="497" y="46" text-anchor="end" class="code" style="fill:#f6f784">00:03</text>
+</svg>
