@@ -1,8 +1,8 @@
 [
-  {"title":"出差办公竖版","test":"timeline","category":"便携屏","market":"CN","orientation":"竖屏","duration_ms":15000,"cuts":[{"clip_id":"替换并按需增加选段","start":0,"end":3000}],"gap":"补携带、取出、接线、使用和收尾"},
-  {"title":"开箱到亮屏","test":"chain","category":"便携屏","market":"CN","actions":["拆封","取出","接线","亮屏"],"gap":"补同一实机的完整过程与场记"},
-  {"title":"同款同场连续五镜","test":"sequence","category":"便携屏","market":"CN","count":5,"gap":"补实机型号、拍摄场次和状态连续的五个镜头"},
-  {"title":"十种开场","test":"openings","category":"便携屏","market":"CN","orientation":"竖屏","count":10,"duration_ms":3000,"cuts":[{"clip_id":"填写十个不同来源的选段","start":0,"end":3000,"angle":"按实拍填写角度"}],"gap":"补不同起始动作与构图"},
-  {"title":"英语市场无人竖版","test":"timeline","category":"便携屏","market":"NA","orientation":"竖屏","no_people":true,"languages":["EN","NONE"],"duration_ms":15000,"cuts":[{"clip_id":"替换并按需增加选段","start":0,"end":3000}],"gap":"补无手、无屏内人像且无中文的产品展示"},
-  {"title":"手机同屏","test":"claim","category":"便携屏","market":"CN","claim":"mirror","gap":"同框拍摄自制测试卡连续两次同步变化并保留亮屏后的画面"}
+  {"title":"三段式产品展示","test":"timeline","category":"通用产品","market":"CN","orientation":"竖屏","duration_ms":15000,"cuts":[{"clip_id":"替换并按需增加选段","start":0,"end":3000}],"gap":"补开场、使用和收尾"},
+  {"title":"开箱到使用","test":"chain","category":"通用产品","market":"CN","actions":["拆封","取出","安装","操作"],"gap":"补同一产品的完整过程与场次记录"},
+  {"title":"连续动作镜头","test":"sequence","category":"通用产品","market":"CN","count":5,"gap":"补同一场次、状态连续的镜头"},
+  {"title":"三种开场","test":"openings","category":"通用产品","market":"CN","orientation":"竖屏","count":3,"duration_ms":3000,"cuts":[{"clip_id":"填写不同来源的选段","start":0,"end":3000,"angle":"按实拍填写角度"}],"gap":"补不同起始动作与构图"},
+  {"title":"英语市场无文字竖版","test":"timeline","category":"通用产品","market":"NA","orientation":"竖屏","no_people":true,"languages":["EN","NONE"],"duration_ms":15000,"cuts":[{"clip_id":"替换并按需增加选段","start":0,"end":3000}],"gap":"补无人物且无中文的产品展示"},
+  {"title":"操作结果","test":"claim","category":"通用产品","market":"CN","claim":"result","gap":"保留操作前、操作过程和可回看的结果"}
 ]

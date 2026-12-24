@@ -1,6 +1,6 @@
 ---
 name: footage-ingest
-description: 清洗拍摄原片、分镜切片和增量入库，复核市场、产品型号、卖点证据与禁止误用、动作标签、安全切点、场次连续性和淘汰挽救。适合国内海外共库、相框与便携屏旧库补标、自动混剪选镜、反向验收、补拍清单与共享盘迁移。制作成片或配音另行处理。
+description: 清洗拍摄原片、分镜切片和增量入库，复核市场、产品型号、卖点证据与禁止误用、动作标签、安全切点、场次连续性和淘汰挽救。适合跨品类素材库、自动混剪选镜、反向验收、补拍清单与共享盘迁移。制作成片或配音另行处理。
 ---
 
 # 拍摄素材清洗入库
@@ -20,17 +20,17 @@ description: 清洗拍摄原片、分镜切片和增量入库，复核市场、�
 
 ```text
 python -X utf8 scripts/ingest.py doctor
-python -X utf8 scripts/ingest.py init --job "/work/b03" --source "/media/raw" --library "/media/library" --batch "第三批" --category "便携屏" --count 20
+python -X utf8 scripts/ingest.py init --job "/work/b03" --source "/media/raw" --library "/media/library" --batch "第三批" --category "通用产品" --count 20
 python -X utf8 scripts/ingest.py scan --job "/work/b03" --preview 40
 ```
 
 - 一个批次只初始化一次。混合品类省略 `--category`，在选片表中逐条指定。可重复传 `--include`、`--exclude` 筛选相对路径子串。指定目录已经限定品类时避免重复过滤。
 - 读取 `inventory.jsonl` 和 `sample-0.jsonl`，查看记录指向的预览。按目录轮流抽样，下一页用 `--offset 40 --preview 40`。补方向时先用 `merge` 查看已有可用镜头，根据选题缺少的开场、动作、结果或收尾补拍摄场次。目录名称只能提供线索。
-- 在工作目录写 `picks.jsonl`，每行一个对象，例如 `{"path":"外拍/A.mp4","category":"便携屏","rotate":0}`。path 原样复制盘点清单，rotate 为应用文件旋转后额外顺时针转动的度数。按优先级列出备选以便跳过重复。只有单品类且无需挑选时才可省略此表并给 prepare 加 `--auto`。未设 count 或为 0 时处理完整候选列表。
+- 在工作目录写 `picks.jsonl`，每行一个对象，例如 `{"path":"外拍/A.mp4","category":"通用产品","rotate":0}`。path 原样复制盘点清单，rotate 为应用文件旋转后额外顺时针转动的度数。按优先级列出备选以便跳过重复。只有单品类且无需挑选时才可省略此表并给 prepare 加 `--auto`。未设 count 或为 0 时处理完整候选列表。
 
 ## 取片与复核
 
-对同一操作的多个机位，记录[物理状态和屏幕用途](references/physical.md)。便携屏和相框用于证明显示效果前，先在实际屏区做[画质预检](references/screen-qc.md)，再核对原分辨率画面。旧记录缺失的检查保持未知，禁止批量补成通过。
+对同一操作的多个机位，记录[物理状态和显示区域用途](references/physical.md)。画面包含屏幕或其他需要确认可读性的显示区域时，先做[画质预检](references/screen-qc.md)，再核对原分辨率画面。旧记录缺失的检查保持未知，禁止批量补成通过。
 
 每段都按 [市场判定与旧库补标](references/market.md) 复核。来源目录只记录拍摄渠道。原片含手部操作和无人展示时，按画面变化切段。明确限制优先，未确认或仍需本地化的分镜保留在审核区。只补旧库市场时，直接用该文档中的 `merge` 流程，无需重新切片。
 
@@ -52,11 +52,11 @@ python -X utf8 scripts/ingest.py merge --job "/work/b03"
 
 第一条只做预检。当前任务授权写入指定目标时再执行带 `--apply` 的命令。一个共享库同时只发布一个批次。中断后以相同批次内容续跑，遇到同名异内容或哈希异常先停止核对。只做设计、试筛或本地导出时按授权阶段结束。
 
-交付时区分入选原片、可用动作和空镜、待复核、限定及完全弃用的来源，报告重复、覆盖缺口、验收结果与各市场实际索引路径。市场数量有交集，按 clip_id 去重统计。国内初筛读取 `批次_市场_CN.jsonl` 或 `merged_CN.jsonl`，其他市场替换代码。上面的 publish 仅发布基础库。将 P0 独立目录、复核表和选镜单一并交付，说明实看数、待复核量、可用版本与缺失镜头。换盘符、迁移任务或续跑时读 [迁移与交付](references/portable.md)。
+交付时区分入选原片、可用动作和空镜、待复核、限定及完全弃用的来源，报告重复、覆盖缺口、验收结果与各市场实际索引路径。市场数量有交集，按 clip_id 去重统计。国内初筛读取 `批次_市场_CN.jsonl` 或 `merged_CN.jsonl`，其他市场替换代码。上面的 publish 仅发布基础库。将 P0 独立目录、复核表和选镜单一并交付，说明实看数、待复核量、可用版本与缺失镜头。换盘符、迁移任务或续跑时读 [迁移与交付](references/migration.md)。
 
 ## 将已发布分镜交给查询端
 
-有同级 footage-search 时，首次运行前核实目标库、当前数据库、市场补标和授权。下列命令从本技能目录执行。已有本机快照时，可省略 --db 使用其配置。刷新会读取公盘基础索引和已核版本，不回写共享库。
+有同级 footage-search 时，首次运行前核实目标库、当前数据库、市场补标和授权。下列命令从本技能目录执行。已有本机快照时，可省略 --db 使用其配置。刷新会读取共享素材库基础索引和已核版本，不回写共享库。
 
 ```text
 python -X utf8 ../footage-search/scripts/search.py --db "/work/素材查询数据/library.sqlite3" refresh --library "/media/library" --reviews "/work/reviews.jsonl"

@@ -5,14 +5,13 @@
 默认使用同级 footage-search 的本机 SQLite 快照。同级未安装时查找当前用户 Codex 技能目录下的同一工具。也可设置 FOOTAGE_SEARCH_DIR 指向该技能根目录，FOOTAGE_DB 指向本机数据库，FOOTAGE_LIBRARY 指向当前媒体根。用最新发布索引和累计 P0 复核重建，先核对本次市场、产品、候选覆盖及上次刷新范围。缺数据库时不要擅自退回旧批次。
 
 ~~~text
-python -X utf8 scripts/clips.py find 出差办公 --category 便携屏 --orientation 竖屏 --market CN --duration-ms 3000 --distinct
-python -X utf8 scripts/clips.py find 窗口跨屏 --market NA --claim extend --duration-ms 3200
-python -X utf8 scripts/clips.py find 手机投屏 --market CN --discover
+python -X utf8 scripts/clips.py find 产品使用 --category 通用产品 --orientation 竖屏 --market CN --duration-ms 3000 --distinct
+python -X utf8 scripts/clips.py find 产品细节 --market NA --discover
 python -X utf8 ../footage-search/scripts/search.py match --script "/work/意群.json" --market CN --fps 30 --timeline "/work/时间线.csv"
 ~~~
 
-- 优先指定实际目标市场和型号，功能卖点另传 --claim，通用展示只用于无指定型号的叙事。无人物须指定 --no-people，排除手部和屏内人物。--distinct 排除同一原片与近似组的重复候选。
-- 仅使用 candidates 内的已核版本。related 是待补证方向，不能进入时间线。核实 allowed claims、avoid、清晰展示点、动作节点与实际画面。目录提示不能认证型号，画面主体与接口结构不能混用。两屏亮起不证明跨屏或手机同屏。
+- 优先指定实际目标市场和型号，功能卖点另传 --claim，通用展示只用于无指定型号的叙事。无人物须指定 --no-people，排除手部和画面内人物。--distinct 排除同一原片与近似组的重复候选。
+- 仅使用 candidates 内的已核版本。related 是待补证方向，不能进入时间线。核实 allowed claims、avoid、清晰展示点、动作节点与实际画面。目录提示不能认证型号，画面主体与接口结构不能混用。一个动作或状态不能替代另一个功能的证据。
 - 旧项目显式用 --index 指定带市场范围的 JSONL 时，仅作旧表初筛或基础检查，不能视作证据校验。缺市场的旧记录先通过清洗端 merge 和市场补标。使用统一库的 check 时可加 --verify-media 校验哈希。旧 CSV 若缺市场，必须由命令补 --market，缺型号或卖点时按需要指定并复看。
 - 按每段口播的实际意图和用时写入 JSON 数组，每段至少给 text、duration_ms，可补 query、claim 和 accent_ms。保留检索结果、备选、版本、真实切点及限制。核查画幅和字幕安全区，只在真实成片引用后登记使用。
 

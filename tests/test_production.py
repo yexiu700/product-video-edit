@@ -23,7 +23,7 @@ def shot(key, pose="", claims=()):
         physical=dict(entry=state, exit=state),
         claims=list(claims),
         screen_quality="approved",
-        category="便携屏",
+        category="通用产品",
     )
 
 
@@ -31,11 +31,11 @@ class FakeLibrary:
     meta = {"rulebook": FACTS}
 
     def find(self, query, **opts):
-        hero = shot("hero", "竖放", ["display"])
+        hero = shot("hero", "竖放", ["result"])
         if opts.get("screen_verified"):
             return dict(market="CN", candidates=[])
         if opts["duration_ms"] == 3600:
-            return dict(market="CN", candidates=[hero], required_claims=["display"])
+            return dict(market="CN", candidates=[hero], required_claims=["result"])
         return dict(market="CN", candidates=[hero, shot("wide", "横放"), shot("match", "竖放")])
 
 
@@ -43,7 +43,7 @@ class Flow(unittest.TestCase):
     def test_scarce_clip_and_continuity(self):
         parts = [
             dict(text="出差办公", duration_ms=3000),
-            dict(text="双屏办公", duration_ms=3600, link="continuous"),
+            dict(text="操作结果", duration_ms=3600, link="continuous"),
         ]
         result = match(FakeLibrary(), parts, limit=1)
         self.assertEqual(result["covered"], 2)
@@ -55,10 +55,13 @@ class Flow(unittest.TestCase):
             match(FakeLibrary(), [dict(parts[0], screen_verified=False)], screen_verified=True)
 
     def test_cannot_hide_promises_in_overlay(self):
-        result = match(FakeLibrary(), [dict(text="双屏办公", overlay="窗口跨屏", duration_ms=3600)])
+        result = match(
+            FakeLibrary(),
+            [dict(text="操作结果", overlay="一根线，所有设备都能完成", duration_ms=3600)],
+        )
         self.assertEqual(result["covered"], 1)
         self.assertTrue(result["p0"]["blocked"])
-        self.assertIn("extend", result["p0"]["issues"][0]["reason"])
+        self.assertEqual(result["p0"]["issues"][0]["code"], "proof")
 
     def test_joint_decision_requires_same_video(self):
         edit = dict(

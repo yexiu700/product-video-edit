@@ -25,7 +25,7 @@ def segment(pose="", claims=(), **extra):
         physical=dict(entry=state, exit=state),
         action="展示",
         claims=list(claims),
-        category="便携屏",
+        category="通用产品",
         clip_id="test",
         screen_quality="approved",
     )
@@ -33,6 +33,16 @@ def segment(pose="", claims=(), **extra):
 
 
 class Editorial(unittest.TestCase):
+    def test_wildcard_claims_support_user_defined_categories(self):
+        row = dict(sha256="a", category="自建品类", eligible_markets=["CN"])
+        event = dict(
+            claims=["result"],
+            level="闭环",
+            action="操作",
+            observations=["操作动作", "结果状态"],
+        )
+        self.assertEqual(qualify_claims(event, None, row, FACTS)[0], ["result"])
+
     def test_link_intent(self):
         a, b = segment("横放"), segment("竖放", link="continuous")
         self.assertTrue(physical_jump(a["selected"], b["selected"]))
@@ -46,11 +56,11 @@ class Editorial(unittest.TestCase):
             check_physical({"physical": {"entry": {"pose": "未知"}, "exit": {}}})
 
     def test_promise_is_not_proof(self):
-        a = segment(claims=["port"])
+        a = segment(claims=["connection"])
         b = segment(
-            claims=["display"],
+            claims=["screen_result", "result"],
             link="montage",
-            overlay="一根线，所有手机都能投屏",
+            overlay="一根线，所有设备都能完成",
             sound="连接成功提示音",
         )
         result = examine([a, b], FACTS)
@@ -59,13 +69,13 @@ class Editorial(unittest.TestCase):
             {"connection", "sound", "power", "compatibility", "proof"}
             <= {i["code"] for i in result["issues"]}
         )
-        self.assertTrue(examine([segment(overlay="phone mirroring")], FACTS)["blocked"])
-        self.assertFalse(examine([segment(claims=["display"], text="双屏办公")], FACTS)["blocked"])
+        self.assertTrue(examine([segment(overlay="所有设备都能完成")], FACTS)["blocked"])
+        self.assertFalse(examine([segment(claims=["result"], text="操作结果")], FACTS)["blocked"])
 
     def test_transfer_and_hidden_change(self):
         a, b = segment(), segment()
         a["selected"].update(action="发送", verified_model="M1")
-        b["selected"].update(visual="相框显示照片", verified_model="M2")
+        b["selected"].update(visual="产品显示结果", verified_model="M2")
         codes = {x["code"] for x in examine([a, b], FACTS)["issues"]}
         self.assertTrue({"mixed_models", "transfer", "jump"} <= codes)
 
@@ -79,25 +89,25 @@ class Editorial(unittest.TestCase):
                 decoded_all_frames=True, frames_decoded=55, frames_expected=55, start_s=0, end_s=2
             ),
         )
-        row = dict(sha256="a", category="便携屏", eligible_markets=["CN"])
+        row = dict(sha256="a", category="通用产品", eligible_markets=["CN"])
         qc = dict(report=report, note="实看完成", decision="approved")
         ev = dict(
             screen_qc=qc,
             safe_ms=[50, 2000],
-            claims=["display"],
+            claims=["screen_result"],
             level="状态",
             action="展示",
-            observations=FACTS["claims"]["display"]["observations"],
+            observations=FACTS["claims"]["screen_result"]["observations"],
         )
         check_screen(ev, row)
-        self.assertIn("display", qualify_claims(ev, None, row, FACTS)[0])
+        self.assertIn("screen_result", qualify_claims(ev, None, row, FACTS)[0])
         with self.assertRaises(ValueError):
             check_screen(ev, dict(row, sha256="b"))
         with self.assertRaises(ValueError):
             check_screen(dict(ev, safe_ms=[0, 2001]), row)
         for decision in ("context", "hold"):
             qc["decision"] = decision
-            self.assertNotIn("display", qualify_claims(ev, None, row, FACTS)[0])
+            self.assertNotIn("screen_result", qualify_claims(ev, None, row, FACTS)[0])
 
     def test_no_pass_without_review_and_no_reuse(self):
         root = Path(mkdtemp(prefix="p0-check-"))

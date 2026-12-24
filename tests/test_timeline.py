@@ -58,7 +58,7 @@ class Timeline(unittest.TestCase):
             visual="纯色测试画面",
             tag="单镜",
             action="展示",
-            category="便携屏",
+            category="通用产品",
             review={"core_ms": [200, 1200], "safe_ms": [0, 2000]},
             sha256=digest(cls.video),
         )

@@ -35,7 +35,7 @@ DEFAULT_FIELDS = (
 )
 DEFAULT_BASIS = "USER_DEFAULT"
 DEFAULT_NOTE = "按用户指定默认用于国内中文，未逐镜复核画面语言或海外适用性"
-# “TK专用”等普通频道名仅用于溯源。明确限定的原始路径在迁移后也要保留。
+# 来源目录只用于溯源；明确限定的原始路径在迁移后也要保留。
 LIMIT = re.compile(
     r"仅限|[只仅](?:可|能)?(?:给|供|用于|在[^/\\]+?使用)|[只仅][可能]用|不落地取用|"
     r"(?:禁止|不得|不可|请勿|严禁)(?:外用|外发|商用|使用|取用|投放|混剪|跨平台|跨区|转载)|"
@@ -48,11 +48,14 @@ def provenance(path, overrides=None):
     """优先使用盘点时记下的批次或单片来源。没有线索就保留未知。"""
     overrides = overrides or {}
     text = str(path).replace("\\", "/")
-    domestic = any(s in text for s in ("国内视频组", "国内平台", "国内拍摄"))
-    amazon = "亚马逊" in text or "amazon" in text.lower()
-    tk = bool(re.search(r"(?:^|[/（(])tk(?:专用|极短|[/）)]|$)", text, re.I))
-    origin = "CN" if domestic else "OVERSEAS" if amazon or tk or "海外" in text else "UNKNOWN"
-    channel = "国内" if domestic else "Amazon" if amazon else "TK" if tk else "UNKNOWN"
+    domestic = bool(
+        re.search(r"国内|中国|(?<![A-Za-z0-9])CN(?![A-Za-z0-9])", text, re.IGNORECASE)
+    )
+    overseas = bool(
+        re.search(r"海外|境外|国际|(?<![A-Za-z0-9])OVERSEAS(?![A-Za-z0-9])", text, re.IGNORECASE)
+    )
+    origin = "CN" if domestic else "OVERSEAS" if overseas else "UNKNOWN"
+    channel = "domestic" if domestic else "overseas" if overseas else "UNKNOWN"
     origin = overrides.get("source_market") or origin
     channel = overrides.get("source_channel") or channel
     require(origin in ORIGINS, "source_market 无效")

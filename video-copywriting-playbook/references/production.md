@@ -4,13 +4,13 @@
 
 ```json
 [
-  {"id":"A","text":"出差坐高铁","query":"出差办公","duration_ms":3000,"overlay":"在路上","sound":"车厢环境声"},
-  {"id":"B","text":"双屏办公","query":"双屏办公","claim":"display","duration_ms":3600,"link":"montage","overlay":"两块屏幕","sound":""}
+  {"id":"A","text":"打开包装","query":"开箱展示","duration_ms":3000,"overlay":"开始使用","sound":"包装声"},
+  {"id":"B","text":"完成一次核心操作","query":"产品使用","duration_ms":3600,"link":"montage","overlay":"一步完成","sound":""}
 ]
 ```
 
 把市场、品类、目标画幅、指定型号作为整条片的约束传给选镜。`link` 描述当前镜与上一镜的关系。同一操作用 `continuous`，多个情景的组接用 `montage`，还没决定用 `review`。音效只记录创作意图，设备原声和后加提示音应区分。
 
-- 先问希望观众相信什么，再写观众看得见的证据。用[选镜规则](../../footage-search/references/edit.md)查准确的卖点键。例如两屏同时显示可用 `display`。同一窗口拖到另一块屏幕需 `extend`。未登记的承诺另列待核，不得借用相近的键。
+- 先问希望观众相信什么，再写观众看得见的证据。用[选镜规则](../../footage-search/references/edit.md)查当前事实库中的卖点键。未登记的承诺另列待核，不得借用相近的键。
 - 比较脚本原话与花字，避免一个保守、另一个承诺得更强。接头插入、后切亮屏、配成功提示音，可能让人误判供电和兼容性。没有连续证据时保留真实的使用情境，删去未经证实的因果暗示。
 - 将整份数组交给 `footage-search/scripts/search.py match --script`。遇到缺镜先看组合占用、证据、市场和安全时长，输出改稿建议或补拍要求，保留锁定的文案。不要向独立初看者透露测试答案。

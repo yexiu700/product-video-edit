@@ -27,7 +27,7 @@ def test(root):
     facts = load(ASSETS / "product_facts.json")
     sample = []
     reviews = []
-    for n, action in enumerate(("拆封", "取出", "打开支架", "接线", "亮屏"), 1):
+    for n, action in enumerate(("拆封", "取出", "安装", "操作", "展示"), 1):
         path = "01_可用分镜/测试/" + str(n) + ".txt"
         save(root / path, "合成校验内容 " + str(n))
         sha = fingerprint(["原片", n])
@@ -36,9 +36,9 @@ def test(root):
             sha256=file_hash(root / path),
             source_sha256=sha,
             source_id=sha[:16],
-            source_path="测试/Z3FC/" + str(n),
+            source_path="测试/通用产品/" + str(n),
             relative_path=path,
-            category="便携屏",
+            category="通用产品",
             status="可用",
             auto_mix=True,
             tag=action,
@@ -76,14 +76,14 @@ def test(root):
                 reviewer="合成测试",
                 scene="桌面",
                 session="A",
-                setup="A1",
+                setup="演示布景",
                 sequence="第1条",
                 order=n,
                 before="状态" + str(n - 1),
                 after="状态" + str(n),
                 seen="模拟设备操作",
                 action=action,
-                object="设备",
+                object="产品",
                 level="闭环",
                 safe_ms=[100, 3900],
                 core_ms=[300, 2750],
@@ -92,7 +92,7 @@ def test(root):
                 claims=[],
                 observations=[],
                 avoid=["无实拍"],
-                model="Z3FC",
+                model="GENERIC",
                 model_method="BATCH_RECORD",
                 batch_ref="模拟单据第1行",
                 model_note="测试绑定",
@@ -119,14 +119,14 @@ def test(root):
         return base / "out"
 
     result = build("正确")
-    q = dict(title="自检", market="NA", category="便携屏", model="Z3FC")
+    q = dict(title="自检", market="NA", category="通用产品", model="GENERIC")
     cuts = [dict(clip_id=r["clip_id"], start=200, end=3200) for r in sample]
     plan = [
         dict(q, test="sequence", count=5),
-        dict(q, test="chain", actions=["拆封", "取出", "接线", "亮屏"]),
+        dict(q, test="chain", actions=["拆封", "取出", "安装", "操作"]),
         dict(q, test="timeline", duration_ms=15000, cuts=cuts),
         dict(q, test="timeline", duration_ms=15000, cuts=[cuts[0]] * 5),
-        dict(q, test="claim", claim="mirror"),
+        dict(q, test="claim", claim="result"),
         dict(
             q, test="timeline", duration_ms=15000, cuts=[dict(c, start=500, end=3500) for c in cuts]
         ),
@@ -160,8 +160,8 @@ def test(root):
         cut_mode="flex",
         min_hold_ms=800,
         composition={
-            "subject": ["便携屏屏面"],
-            "avoid_occlusion": ["屏面和边框"],
+            "subject": ["产品主体"],
+            "avoid_occlusion": ["产品主体边缘"],
             "subtitle_space": [0.05, 0.05, 0.90, 0.16],
             "time_ms": [300, 2750],
             "aspect_ratios": ["9:16"],
@@ -177,14 +177,14 @@ def test(root):
     )
     require(verify(flex, [flex_plan])["results"][0]["passed"], "flex 未按最短时长放行")
     blocked(
-        lambda: build("flex动作", rows=[sample[0]], events=[dict(flex_review, action="接线")]),
+        lambda: build("flex动作", rows=[sample[0]], events=[dict(flex_review, action="连接")]),
         "flex 仅适用于展示",
     )
     blocked(
         lambda: build(
             "flex型号",
             rows=[sample[0]],
-            events=[dict(flex_review, model="Z3FC", model_method="PLATE", model_note="实拍铭牌")],
+            events=[dict(flex_review, model="GENERIC", model_method="PLATE", model_note="实拍标签")],
         ),
         "含型号证据",
     )
@@ -221,7 +221,7 @@ def test(root):
         (
             "漏填",
             {
-                "seen": "贴纸可读144Hz",
+                "seen": "标签可读自定义参数",
                 "object": "规格贴",
                 "model": "",
                 "model_method": "NONE",
@@ -241,36 +241,46 @@ def test(root):
     )
     blocked(lambda: approved(dict(r, market_basis="USER_DEFAULT", source_market="CN")), "旧库默认")
     require(
-        identity(r, dict(model_method="LABEL", model_note="贴纸", label_specs={"hz": 144}), facts)
+        identity(
+            r,
+            dict(
+                model="GENERIC",
+                model_method="LABEL",
+                model_note="标签",
+                label_specs={"参数": "示例"},
+                conflict=True,
+            ),
+            facts,
+        )
         == ("冲突", None),
         "型号冲突",
     )
     event = dict(
         level="闭环",
-        action="手机同步",
-        claims=["mirror", "hdmi180"],
-        observations=["两屏同框", "同一内容", "两次同步变化"],
+        action="操作",
+        claims=["result"],
+        observations=["操作动作", "结果状态"],
     )
     for e, expected in [
-        (event, ["mirror"]),
-        (dict(event, version_type="换屏"), []),
-        (dict(event, observations=["同一内容"]), []),
+        (event, ["result"]),
+        (dict(event, version_type="画幅版"), ["result"]),
+        (dict(event, observations=["结果状态"]), []),
     ]:
         require(qualify_claims(e, None, r, facts)[0] == expected, "同屏证据错误")
     spec = dict(
-        level="状态", action="展示", claims=["z3_spec"], observations=["对应型号", "参数可读"]
+        level="状态", action="展示", claims=["result"], observations=["操作动作", "结果状态"]
     )
     require(
-        qualify_claims(spec, "Z3FC", dict(r, eligible_markets=["CN"]), facts)[0] == [],
-        "海外口径误用",
+        qualify_claims(spec, "GENERIC", dict(r, eligible_markets=["CN"]), facts)[0] == ["result"],
+        "通用卖点未放行",
     )
     records = [dict(reviews[0], **spec, nodes_ms={"show": 600})]
     other = build("跨区", rows=[r], events=records)
     claims = verify(
         other,
         [
-            dict(q, test="claim", claim="z3_spec"),
-            dict(q, test="claim", claim="z3_spec", market="CN"),
+            dict(q, test="claim", claim="result"),
+            dict(q, test="claim", claim="result", market="CN"),
         ],
     )
     require([x["passed"] for x in claims["results"]] == [True, False], "跨市场卖点误用")

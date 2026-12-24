@@ -28,7 +28,7 @@ def example():
         target_count=2,
         project=dict(
             market="CN",
-            category="便携屏",
+            category="通用产品",
             language="zh",
             orientation="竖屏",
             fps=20,
@@ -41,12 +41,12 @@ def example():
                 angle="出行场景",
                 kind="场景代入",
                 idea="赶车时屏幕也跟着走",
-                first_frame="旅客手持屏幕走过站台",
+                first_frame="用户拿着产品走过门口",
                 shots=[
                     dict(
                         id="intro",
                         text="赶车，还带着它？",
-                        query="站台携带",
+                        query="用户携带",
                         clip_id="walk",
                         duration_ms=3000,
                     )
@@ -61,8 +61,8 @@ def example():
                 shots=[
                     dict(
                         id="intro",
-                        text="又得来回切窗口？",
-                        query="俯身揉眉",
+                        text="又要重复操作？",
+                        query="操作困扰",
                         clip_id="desk",
                         duration_ms=3000,
                     )
@@ -75,8 +75,8 @@ def example():
                 shots=[
                     dict(
                         id="end",
-                        query="蜂蜜",
-                        text="看看这滴蜂蜜。",
+                        query="产品细节",
+                        text="看看这个细节。",
                         overlay="慢一点",
                         link="montage",
                         duration_ms=1500,
@@ -187,9 +187,9 @@ class Batch(unittest.TestCase):
             ((ROOT / "footage-ingest/assets/product_facts.json").read_text("utf8"),),
         )
         for key, color, tag, act in (
-            ("walk", "red", "站台手持随行", "携带"),
-            ("desk", "blue", "俯身揉眉", "揉眉"),
-            ("drop", "yellow", "蜂蜜", "展示"),
+            ("walk", "red", "用户携带产品", "携带"),
+            ("desk", "blue", "操作产品", "操作"),
+            ("drop", "yellow", "产品细节", "展示"),
         ):
             path = cls.base / (key + ".mp4")
             subprocess.run(
@@ -212,7 +212,7 @@ class Batch(unittest.TestCase):
                 clip_id=key,
                 source_id=key,
                 version_id="v-" + key,
-                category="便携屏",
+                category="通用产品",
                 orientation="竖屏",
                 tag=tag,
                 visual=tag,
@@ -247,7 +247,7 @@ class Batch(unittest.TestCase):
                 ),
             )
             con.execute(
-                "insert into shots(clip_id,state,category,orientation,data) values(?,'ready','便携屏','竖屏',?)",
+                "insert into shots(clip_id,state,category,orientation,data) values(?,'ready','通用产品','竖屏',?)",
                 (key, json.dumps(r)),
             )
             con.execute("insert into markets values('CN',?)", (key,))
@@ -332,7 +332,7 @@ class Batch(unittest.TestCase):
         duplicate = copy.deepcopy(spec["hooks"][0])
         duplicate["id"] = "copy"
         spec["hooks"].append(duplicate)
-        spec["hooks"][1]["shots"][0]["overlay"] = "手机同屏成功"
+        spec["hooks"][1]["shots"][0]["overlay"] = "一根线，所有设备都能完成"
         plan = self.command(spec, self.base / "negative", "plan", status=2)
         self.assertEqual(plan["counts"]["selected"], 1)
         self.assertTrue(plan["variants"]["pain"]["reasons"])

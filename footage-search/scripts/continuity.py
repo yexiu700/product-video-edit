@@ -13,7 +13,7 @@ PROMISES = (
     ),
     (
         "compatibility",
-        r"所有手机|任意手机|全兼容|即插即用|plug.{0,4}play|any phone|all devices",
+        r"所有手机|所有设备|任意手机|任意设备|全兼容|即插即用|plug.{0,4}play|any phone|all devices",
         "核对适配型号和协议，单次成功不可外推",
     ),
     (
@@ -141,21 +141,21 @@ def examine(segments, facts):
             prev = prior.get("action", "")
             now = cur.get("action", "")
             visual = " ".join([now, cur.get("visual", ""), cur.get("tag", "")])
-            if (prev == "接线" or "port" in prior.get("claims", [])) and (
-                {"display", "mirror", "extend"} & available
-                or re.search("显示|亮屏|投屏|同屏", visual)
+            if (prev == "连接" or "connection" in prior.get("claims", [])) and (
+                {"result", "touch"} & available
+                or re.search("结果|反馈|完成|启动", visual)
             ):
                 flag(
-                    "connection", "接线后出现画面可能暗示单线供电或投屏成功，核对连续实拍和设备条件"
+                    "connection", "连接后出现结果画面可能暗示连接成功，核对连续实拍和设备条件"
                 )
-            if "pose" in changes and "frame_rotate" not in available:
-                flag("rotation", "横竖姿态跳变不能证明自动旋转")
+            if "pose" in changes and "movement" not in available:
+                flag("rotation", "姿态跳变不能证明自动调整")
             if (
                 re.search("发送|传输|上传", prev + prior.get("visual", ""))
-                and re.search("相框|照片|收到|显示", visual)
-                and "frame_send" not in available
+                and re.search("收到|结果|完成", visual)
+                and "result" not in available
             ):
-                flag("transfer", "发送与显示可能来自不同操作，须核对同一照片和接收过程")
+                flag("transfer", "操作与结果可能来自不同步骤，须核对同一对象和完整过程")
         prior = cur
     if len(models) > 1:
         flag("mixed_models", "同一成片出现多个已核型号，须区分比较或多产品叙事")

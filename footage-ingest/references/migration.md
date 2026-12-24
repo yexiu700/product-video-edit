@@ -27,7 +27,7 @@
 如要推荐镜头组合，从 rendered.jsonl 选 auto_mix 为 true 且 eligible_markets 含目标市场的 clip_id，按开场、过程、结果排序，写入工作目录 stories.json 后再运行 render 或 publish 预检。可选 market 指定一个具体市场，未指定时按所有镜头放行市场的交集校验。没有交集的组合会被拒绝。
 
 ```json
-{"出差办公":{"ids":["1a234567890a_000850_003760","1b234567890a_001200_004900"],"note":"用站台镜头引入，接小桌板上的产品动作"}}
+{"产品使用":{"ids":["1a234567890a_000850_003760","1b234567890a_001200_004900"],"note":"用场景镜头引入，接产品操作和结果动作"}}
 ```
 
 自动混剪先读 [目标市场清单](market.md)。单批 `批次_自动混剪.jsonl` 或本机合并后的 merged.jsonl 汇集多个市场，只用于统计或按 eligible_markets 过滤后取用。旧库未补标分镜另见 market_pending.jsonl。再筛 category、direction、orientation 和 kind，查看 tag、visual、note。尽量分散 source_id，同一 variant_group 视作同类备选。需要产品露出时排除场景铺垫。key_ms 相对分镜起点，source_in_ms、source_key_ms、source_out_ms 相对原片。duration_ms 为实际编码长度。目录型号不作认证，画面内容和使用授权在投放前另核。

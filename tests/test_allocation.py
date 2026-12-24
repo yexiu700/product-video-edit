@@ -129,7 +129,7 @@ class AllocationTest(unittest.TestCase):
         os.environ.get("FOOTAGE_TRAVEL_TEST_DB"),
         "未指定可选的高铁办公测试快照 FOOTAGE_TRAVEL_TEST_DB",
     )
-    def test_real_cn_portrait_portable_screen_is_two_of_two(self) -> None:
+    def test_real_cn_portrait_generic_product_is_two_of_two(self) -> None:
         # 该库只读打开，不写 usage 或任何业务数据；这是全局分配回溯的
         # 生产样本：两段共享一个候选，但出差段还有一条 3000ms 备选。
         db = Path(os.environ["FOOTAGE_TRAVEL_TEST_DB"])
@@ -137,14 +137,14 @@ class AllocationTest(unittest.TestCase):
             {"id": "travel", "text": "经常出差", "query": "出差办公", "duration_ms": 3000},
             {
                 "id": "dual",
-                "text": "双屏办公",
-                "query": "双屏办公",
-                "claim": "display",
+                "text": "操作结果",
+                "query": "操作结果",
+                "claim": "result",
                 "duration_ms": 3600,
             },
         ]
         with Library(db) as lib:
-            result = match(lib, parts, market="CN", category="便携屏", orientation="竖屏", limit=3)
+            result = match(lib, parts, market="CN", category="通用产品", orientation="竖屏", limit=3)
         self.assertEqual((result["covered"], result["total"]), (2, 2))
         chosen = [segment["selected"]["clip_id"] for segment in result["segments"]]
         self.assertEqual(len(set(chosen)), 2)

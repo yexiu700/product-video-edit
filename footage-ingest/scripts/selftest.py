@@ -73,7 +73,7 @@ def main():
         "--source-market",
         "OVERSEAS",
         "--source-channel",
-        "TK",
+        "short-video",
     )
     test("scan", "--preview", 2)
     write_lines(
@@ -149,8 +149,8 @@ def main():
         )
     )
     for path, allowed in (
-        ("tk专用/拍摄", True),
-        ("海外亚马逊拍摄素材", True),
+        ("海外素材/拍摄", True),
+        ("国际渠道/拍摄", True),
         ("只可给某市场直播引流不落地取用", False),
     ):
         result, reason = market.decide(draft[0], market.provenance(path))

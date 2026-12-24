@@ -61,7 +61,7 @@ def main():
     init.add_argument("--count", type=int, default=0, help="目标新增原片数，0 使用所选列表")
     init.add_argument("--category", default="", help="单品类默认值，混合时在 picks.jsonl 逐条指定")
     init.add_argument("--source-market", choices=market.ORIGINS, help="批次拍摄来源，仅用于溯源")
-    init.add_argument("--source-channel", help="批次来源渠道，例如 TK 或 Amazon")
+    init.add_argument("--source-channel", help="批次来源渠道，例如 short-video 或 ecommerce")
     actions["merge"].add_argument(
         "--market", choices=market.TARGETS, help="只生成指定市场的合并清单"
     )

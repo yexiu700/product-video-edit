@@ -8,35 +8,29 @@ from common import fingerprint, require
 
 # 顺序决定草稿匹配优先级。只有复核表中的动作才能进入已确认字段。
 VERBS = {
-    "断开": "拔出|拔掉|拔下|断开",
-    "收支架": "收起支架|收拢支架|收平支架|压回支架",
-    "打开支架": "撑开|打开支架|拉开支架|展开支架|抬起支架|拉起.*支架|安装撑杆|支架弹起",
+    "拆卸": "拆下|拔出|拔掉|断开",
+    "收起": "收起|收拢|压回|折叠",
+    "安装": "安装|装上|固定|展开",
     "调角度": "调整角度|倾角|调直|调.*角度",
-    "接线": "接入|插入|接线|插回|插线",
-    "收纳": "装包|塞进|拉好背包|放入.*包|收纳入包",
-    "取出": "取出|取屏|拿出",
+    "连接": "接入|插入|连接|插回|插线",
+    "收纳": "装包|塞进|放入.*包|收纳入包|整理",
+    "取出": "取出|拿出|拿起",
     "拆封": "开盒|开箱|掀开|开.*盒盖|拆封",
-    "揭膜": "揭除|揭下|撕下|撕贴|撕膜|撕除",
-    "转动": "旋转|横放改|翻转",
-    "点击": "点按|轻触|点击",
-    "放大": "双指放大|放大照片",
-    "缩小": "双指缩小|缩小照片",
+    "揭膜": "揭除|揭下|撕下|撕贴|撕除",
+    "转动": "旋转|翻转|转动",
+    "点击": "点按|轻触|点击|按下",
+    "放大": "双指放大|放大",
+    "缩小": "双指缩小|缩小",
     "调亮": "调亮",
     "调暗": "调暗",
     "调设置": "设置|菜单|按键|选项",
-    "滑动": "上滑|滑动|浏览图库",
-    "跨屏拖动": "拖动.*屏|窗口拖|跨屏拖",
-    "亮屏": "亮屏|开机|点亮",
-    "操作电脑": "打字|操作电脑|操作笔记本",
-    "游戏联动": "手机游戏|同屏游戏",
+    "滑动": "上滑|滑动|浏览",
+    "亮起": "亮起|开机|点亮",
+    "操作": "操作|使用|演示",
     "递送": "送礼|递给|递出",
-    "摆放": "竖放|横放|摆放|放回|立起|放到",
+    "摆放": "摆放|放回|立起|放到",
     "携带": "随行|携带|走动",
-    "展示": "展示|特写|空镜|静置|侧面|背板|画面|桌搭|双屏|屏幕|边框",
-    "手机同步": "手机同步",
-    "自动旋转": "自动旋转",
-    "离线播放": "离线播放",
-    "远程发送": "远程发送",
+    "展示": "展示|特写|空镜|静置|侧面|背面|画面|桌搭|边缘",
     "移入": "移入",
     "收尾": "收尾",
     "取景": "取景",
@@ -139,19 +133,21 @@ def identity(r, ev, facts):
         require(ev.get("model_note", "").strip(), "型号缺证据说明")
     if method == "BATCH_RECORD":
         require(ev.get("batch_ref", "").strip(), "缺拍摄单引用")
-    # 只对明确印在产品规格贴上的原生参数作冲突检查，菜单当前档位不能代表标称上限。
+    # 只对明确记录在标签/资料中的参数作冲突检查；参数键由用户资料定义，
+    # 不把某个产品类别的字段写死在通用规则中。
     compare = facts["models"].get(model or hint, {})
     spec = ev.get("label_specs", {})
     require(
-        isinstance(spec, dict) and set(spec) <= {"hz", "resolution"}, "贴纸只接收标称刷新率与分辨率"
+        isinstance(spec, dict)
+        and all(isinstance(key, str) and key.strip() for key in spec)
+        and all(
+            type(value) in (str, int, float) and not isinstance(value, bool)
+            for value in spec.values()
+        ),
+        "参数记录必须是非空键和标量值",
     )
     if spec:
         require(method == "LABEL", "参数须来自实拍贴纸")
-        require(
-            ("hz" not in spec or type(spec["hz"]) is int and spec["hz"] > 0)
-            and ("resolution" not in spec or re.fullmatch(r"\d+×\d+", spec["resolution"])),
-            "参数格式错误",
-        )
     if method == "PLATE":
         require(
             type(ev.get("nodes_ms", {}).get("show")) is int or ev.get("plate_ms") is not None,
@@ -414,7 +410,7 @@ def qualify_claims(ev, model, r, facts):
     denied = {}
     for key in ev.get("claims", []):
         spec = facts["claims"][key]
-        if spec["category"] != r["category"]:
+        if spec["category"] not in ("*", r["category"]):
             why = "品类不符"
         elif spec["type"] in ("禁止", "文档限定"):
             why = spec["type"]

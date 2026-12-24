@@ -58,7 +58,7 @@
 ### 形态 D：Amazon 主图 / SBV 广告 & 海外开箱教程
 - **Amazon SBV 广告（15 秒黄金版 / 30 秒完整版）**：
   - 15 秒版严格走 **3 场景闭环**：`场景1（出行/通勤痛点解决）→ 场景2（核心专业/娱乐硬核表现）→ 场景3（高频日常协作/分享）`，每场景 1 句 ≤10 词短英文（动词开头），无黑边、16:9 横屏、前 3 秒产品必须清晰入画。
-- **Amazon 主图规格视频（30–45 秒）**：短语卡片流，必须做**英文极简压缩**（如把 12 词长句压缩为 5–7 词标语：`180Hz high refresh, zero lag` / `One cable, instant dual setup`），严禁整段中式长句直译。
+- **Amazon 主图规格视频（30–45 秒）**：短语卡片流，必须做**英文极简压缩**。把 12 词长句压缩为 5–7 词的可核实卖点，严禁整段中式长句直译。
 - **海外开箱/How-to 教程（YouTube/落地页）**：
   - 固定分章结构：`Title Card → Chapters Timeline → Part 1: What's in the Box → Part 2: Product Overview → Part 3: Step-by-Step Guide`。
   - 旁白铁律：**纯祈使短句，一动作一句**（`Choose... -> Enter... -> Tap... -> Once connected, continue.`），双语字幕规范（英文在上、中文在下，如仅海外单语则全英无中文）。
@@ -70,7 +70,7 @@
 ### 1. 严禁中式翻译腔直出
 对比视频组实战中的正反案例：
 - ❌ **中译英翻译腔**（禁用于 TikTok/Reels 口播）：`Featuring ultra-clear resolution, it delivers silky-smooth visuals whether for work or entertainment. The price-to-performance ratio is completely maxed out!`
-- ✅ **母语原生口播**：`Look at that screen — it's ridiculously sharp. Just one cable, plug and play anywhere. Honestly, I have no idea how it's 60% off right now.`
+- ✅ **母语原生口播**：`Look at this detail — it is ready in one step. Honestly, I did not expect it to fit into my routine this easily.`
 
 ### 2. 高频真实美式口语连接与降防词库
 - **真实停顿/思考起手**：`Okay wait...` / `Honestly,` / `I mean,` / `Wait...` / `Here's the crazy part —` / `And the best part?`

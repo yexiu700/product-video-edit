@@ -97,7 +97,7 @@ def roles(r):
         tags.add("操作过程")
     if r["claims_supported"]:
         tags.update(["结果证明", "功能演示"])
-    if any(x.endswith("_spec") or x in ("hz_menu", "frame_32") for x in r["claims_supported"]):
+    if any(x in ("result", "connection", "setup", "touch", "movement") for x in r["claims_supported"]):
         tags.add("参数展示")
     if "对比" in r["tag"]:
         tags.add("前后对比")
@@ -147,10 +147,8 @@ def parse(text, o, facts):
         choose("orientation", "竖屏")
     if has("横版|横屏|16[:：]9"):
         choose("orientation", "横屏")
-    if has("相框|photo frame"):
-        choose("category", "相框")
-    if has("便携屏|便携显示器|portable monitor"):
-        choose("category", "便携屏")
+    # 文案中的“产品/设备”只是自然语言，不应把用户自建品类强制改成默认品类。
+    # 调用方显式传入 category 时，下面的 SQL 过滤仍然按该品类执行。
     if has("双指放大|捏合放大"):
         choose("action", "放大")
     if has("爱心|点赞"):
@@ -159,12 +157,12 @@ def parse(text, o, facts):
         choose("action", "调亮")
     if has("空镜"):
         o["kind"] = "空镜"
-    if has("产品露出|设备露出|主机出镜|产品展示|展示空镜|产品空镜|便携屏展示|相框展示"):
+    if has("产品露出|设备露出|产品展示|展示空镜|产品空镜|product shot|hero shot"):
         o["product_only"] = True
     if has("不同原片|不同来源|去重|不重复"):
         o["distinct"] = True
-    if has("手机") and not has("同屏|投屏|同步|镜像"):
-        o["object_word"] = "手机"
+    if has("手持|手部|hand"):
+        o["object_word"] = "手部"
     if not o.get("market"):
         o["market"] = "CN"
     need(o["market"] in MARKETS, "不支持该市场")
@@ -193,40 +191,14 @@ def parse(text, o, facts):
     claims = [x["claim"] for x in rules if x["claim"]]
     if o.get("claim"):
         claims.insert(0, o["claim"])
-    if has("HDMI.{0,8}180"):
-        claims.append("hdmi180")
-    if has("云空间|免费云"):
-        claims.append("cloud")
-    if has("红点奖"):
-        claims.append("award")
-    if has("内置电池") and o.get("category") == "相框":
-        claims.append("frame_battery")
-    if has("180\\s*(?:hz|赫兹)") and "hdmi180" not in claims:
-        claims.append(
-            "hz_menu"
-            if has("菜单|选项")
-            else "z3_spec"
-            if o.get("model") == "Z3FC"
-            else "需核实刷新率"
-        )
-    if has("144\\s*(?:hz|赫兹)"):
-        claims.append("z1fc_spec" if o.get("model") == "Z1FC" else "需核实刷新率")
-    if has("3[:：]2") and o.get("category") == "相框":
-        claims.append("frame_32")
-    if has("2[.．]5k|4k|\\d{3,4}\\s*[x×]\\s*\\d{3,4}") and not set(claims).intersection(
-        {"z3_spec", "z1fc_spec", "frame_32"}
-    ):
-        claims.append("需核实分辨率")
-    if has("十点触控|10\\s*点触控|零延迟|一线通|无线投屏|全机型|所有手机|通吃所有"):
+    if has("零延迟|一线通|无线|全机型|所有设备|通吃所有"):
         claims.append("需单独核实的宣传语")
-    if "extend" in claims and "display" in claims:
-        claims.remove("display")
     if o.get("claim"):
         need(o["claim"] in facts["claims"], "未知卖点键")
     claims = list(dict.fromkeys(claims))
     if not rules and not claims:
         stripped = re.sub(
-            r"(?:\d+(?:\.\d+)?秒|帮我找|查找|北美|美国|英语市场|必须有英文|画面有英文|仅英文|可见英文|英文|英语|国内|便携屏|相框|竖屏|横屏|竖版|横版|无中文|没有中文|不出现中文|全程无人|无人|无手|无文字|无字|空镜|镜头|素材|画面|片段|市场|所有|可用|[，。、\s])",
+            r"(?:\d+(?:\.\d+)?秒|帮我找|查找|北美|美国|英语市场|必须有英文|画面有英文|仅英文|可见英文|英文|英语|国内|竖屏|横屏|竖版|横版|无中文|没有中文|不出现中文|全程无人|无人|无手|无文字|无字|空镜|镜头|素材|画面|片段|市场|所有|可用|[，。、\s])",
             "",
             text,
             flags=re.IGNORECASE,
@@ -446,7 +418,6 @@ class Library:
                 w["name"]
                 for w in rules
                 if w["name"] not in hits
-                and w["name"] not in ("办公", "支架")
                 and not (w["claim"] in available)
             ]
             why = ""
@@ -475,8 +446,6 @@ class Library:
                 score -= 20
             if o.get("similar_to") and r["visual_group"] == o["similar_to"]:
                 score -= 20
-            if "出差办公" in hits and r["action"] == "携带" and "办公" not in text:
-                score += 12
             safe_notes = list(e["avoid"])
             for c in available:
                 note = self.meta["rulebook"]["claims"][c]["avoid"]

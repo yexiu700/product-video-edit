@@ -33,7 +33,7 @@ def segment(clip_id="clip-a", **extra):
         "orientation": "竖屏",
         "visual": "产品与场景同框展示",
         "action": "展示",
-        "claims": ["display"],
+        "claims": ["result"],
         "screen_quality": "approved",
         "node_offset_ms": 450,
         "start_ms": 0,
@@ -68,7 +68,7 @@ class OpeningsTest(unittest.TestCase):
                     "text": "先看结果",
                     "query": "展示结果",
                     "duration_ms": 1500,
-                    "claim": "display",
+                    "claim": "result",
                 },
                 {"id": "b", "text": "", "query": "操作动作", "duration_ms": 1200},
             ],
@@ -136,9 +136,9 @@ class OpeningsTest(unittest.TestCase):
     def test_requested_claim_is_not_evidence(self):
         hook = {
             "first_frame": "产品展示",
-            "shots": [dict(id="a", text="看它亮起来", duration_ms=1800, claim="display")],
+            "shots": [dict(id="a", text="看它完成动作", duration_ms=1800, claim="result")],
         }
-        row = segment(selected=dict(claims=[], applied_claims=["display"]))
+        row = segment(selected=dict(claims=[], applied_claims=["result"]))
         self.assertFalse(evaluate_hook(hook, [row], project())["usable"])
         hook["shots"][0] = dict(id="a", text="所有设备都行", duration_ms=1800)
         self.assertFalse(evaluate_hook(hook, [segment()], project())["usable"])

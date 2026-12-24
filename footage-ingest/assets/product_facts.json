@@ -1,560 +1,102 @@
 {
-  "documents": {
-    "相框": {
-      "revision": 50,
-      "url": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh",
-      "title": "ARZOPA 数码相框事实档案（2026 年 12 月版）",
-      "scope": "OVERSEAS"
-    },
-    "便携屏": {
-      "revision": 71,
-      "url": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg",
-      "title": "ARZOPA 便携显示器事实档案（2026 年 12 月版）",
-      "scope": "OVERSEAS"
-    }
-  },
+  "documents": {},
   "models": {
-    "D10": {
-      "category": "相框",
-      "resolution": "1280×800",
-      "ratio": "16:10",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnXfOcc02mZreeIgFkOfoVcb",
-      "touch": "5 点电容触控",
-      "stand": "可拆卸金属圆杆支架"
-    },
-    "D14": {
-      "category": "相框",
-      "resolution": "1920×1200",
-      "ratio": "16:10",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnXfOcc02mZreeIgFkOfoVcb",
-      "touch": "10 点电容触控",
-      "stand": "可拆卸金属圆杆支架"
-    },
-    "D14 Pro": {
-      "category": "相框",
-      "resolution": "2160×1440",
-      "ratio": "3:2",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnXfOcc02mZreeIgFkOfoVcb",
-      "touch": "10 点电容触控",
-      "stand": "可拆卸金属圆杆支架"
-    },
-    "D15": {
-      "category": "相框",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnXfOcc02mZreeIgFkOfoVcb",
-      "touch": "电容触控",
-      "stand": "背面居中折叠板状支架"
-    },
-    "D16": {
-      "category": "相框",
-      "resolution": "1920×1200",
-      "ratio": "16:10",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnXfOcc02mZreeIgFkOfoVcb",
-      "touch": "电容触控",
-      "stand": "可拆卸金属圆杆支架"
-    },
-    "A1": {
-      "category": "便携屏",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 60,
-      "stand": "一体化金属支架、铝合金机身"
-    },
-    "S1 Table": {
-      "category": "便携屏",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 60,
-      "stand": "磁吸智能保护套兼支架"
-    },
-    "A1C": {
-      "category": "便携屏",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 60,
-      "stand": "CNC 铝合金中框、内置支架"
-    },
-    "A1M": {
-      "category": "便携屏",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 60,
-      "stand": "17.3\" 大视野、内置支架"
-    },
-    "G1 Game": {
-      "category": "便携屏",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 144,
-      "stand": "超轻机身、磁吸皮套支架"
-    },
-    "Z1C": {
-      "category": "便携屏",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 60,
-      "stand": "0–80° 一体化无级金属支架"
-    },
-    "Z1FC": {
-      "category": "便携屏",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 144,
-      "stand": "0–80° 一体化支架、高刷办公游戏兼顾"
-    },
-    "Z1RC": {
-      "category": "便携屏",
-      "resolution": "2560×1600",
-      "ratio": "16:10",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 60,
-      "stand": "16:10 黄金生产力比例、内置支架"
-    },
-    "Z3FC": {
-      "category": "便携屏",
-      "resolution": "2560×1440",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 180,
-      "stand": "旗舰 2.5K 180Hz、FreeSync、CNC 金属机身"
-    },
-    "Z5RC": {
-      "category": "便携屏",
-      "resolution": "3840×2160",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 60,
-      "stand": "17.3\" 4K 超清大屏、内置支架"
-    },
-    "ZB1": {
-      "category": "便携屏",
-      "resolution": "1920×1080",
-      "ratio": "16:9",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "hz": 60,
-      "stand": "内置 4,950mAh (37.62Wh) 电池 + 点对点无线投屏"
+    "GENERIC": {
+      "category": "通用产品",
+      "source": "user-provided",
+      "scope": "ALL"
     }
   },
   "claims": {
-    "stand": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnk9tSU1ySZiGYahP4LKgXge",
-      "description": "支架展开并停稳",
-      "actions": [
-        "打开支架"
-      ],
-      "levels": [
-        "闭环"
-      ],
-      "observations": [
-        "展开过程",
-        "停稳"
-      ],
-      "avoid": "不能推断最大角度或适用所有型号",
+    "setup": {
+      "category": "*",
+      "source": "user-provided",
+      "description": "产品完成安装或摆放并保持稳定",
+      "actions": ["安装", "摆放", "展示"],
+      "levels": ["动作", "闭环"],
+      "observations": ["安装过程", "稳定结果"],
+      "avoid": "不要从单个静态画面推断未展示的安装步骤或适用范围",
       "models": [],
-      "scope": "VISUAL",
+      "scope": "ALL",
       "screen": false,
       "type": "可见"
     },
-    "port": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcn3Nwkrp6SC6cafNIYgBwR8c",
-      "description": "线头插入对应设备",
-      "actions": [
-        "接线"
-      ],
-      "levels": [
-        "动作",
-        "闭环"
-      ],
-      "observations": [
-        "端口",
-        "接触",
-        "插入后留置"
-      ],
-      "avoid": "不能推断已亮屏、投屏或一根线供电",
+    "connection": {
+      "category": "*",
+      "source": "user-provided",
+      "description": "连接线或配件完成连接并留在接口中",
+      "actions": ["连接"],
+      "levels": ["动作", "闭环"],
+      "observations": ["接口", "插入", "连接后留置"],
+      "avoid": "不要从连接动作推断供电、兼容性或功能成功",
       "models": [],
-      "scope": "VISUAL",
+      "scope": "ALL",
       "screen": false,
       "type": "可见"
     },
-    "display": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnwENRemz9HrnB4RdHtnVuyg",
-      "description": "双屏同时显示内容",
-      "actions": [
-        "展示",
-        "操作电脑",
-        "跨屏拖动"
-      ],
-      "levels": [
-        "状态",
-        "动作",
-        "闭环"
-      ],
-      "observations": [
-        "两屏可见",
-        "两屏有内容"
-      ],
-      "avoid": "仅同框无法证明扩展或传输协议",
+    "result": {
+      "category": "*",
+      "source": "user-provided",
+      "description": "操作后出现可回看的结果",
+      "actions": ["操作", "展示"],
+      "levels": ["状态", "动作", "闭环"],
+      "observations": ["操作动作", "结果状态"],
+      "avoid": "不要把剪辑省略的等待时间当作速度或性能证明",
       "models": [],
-      "scope": "VISUAL",
-      "screen": true,
-      "type": "可见"
-    },
-    "extend": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnQp3SFxlfe9Isz6wRJxmLUj",
-      "description": "窗口从一块屏移动到另一块屏",
-      "actions": [
-        "跨屏拖动"
-      ],
-      "levels": [
-        "闭环"
-      ],
-      "observations": [
-        "同一窗口",
-        "跨边界",
-        "停在副屏"
-      ],
-      "avoid": "不能断言所有系统都支持、连接线数量或型号",
-      "models": [],
-      "scope": "VISUAL",
-      "screen": true,
-      "type": "可见"
-    },
-    "mirror": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnQp3SFxlfe9Isz6wRJxmLUj",
-      "description": "手机画面与便携屏同步变化",
-      "actions": [
-        "手机同步",
-        "游戏联动"
-      ],
-      "levels": [
-        "闭环"
-      ],
-      "observations": [
-        "两屏同框",
-        "同一内容",
-        "两次同步变化"
-      ],
-      "avoid": "不推定连接方式、零延迟或全机型兼容",
-      "models": [],
-      "scope": "VISUAL",
-      "screen": true,
-      "type": "可见"
-    },
-    "hz_menu": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcn2jPloTmE7aVxhlwUAFBeUc",
-      "description": "系统显示 180 Hz 选项",
-      "actions": [
-        "调设置",
-        "展示"
-      ],
-      "levels": [
-        "状态",
-        "动作",
-        "闭环"
-      ],
-      "observations": [
-        "所选显示器",
-        "菜单180"
-      ],
-      "avoid": "不作型号、实测帧率或传输线路证明",
-      "models": [],
-      "scope": "VISUAL",
-      "screen": true,
-      "type": "可见"
-    },
-    "z3_spec": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "description": "Z3FC 海外标称 2560×1440、180 Hz",
-      "actions": [
-        "展示",
-        "调设置"
-      ],
-      "levels": [
-        "状态",
-        "闭环"
-      ],
-      "observations": [
-        "对应型号",
-        "参数可读"
-      ],
-      "avoid": "仅标称。不能推断 HDMI 下 2.5K 180 Hz 或实测表现",
-      "models": [
-        "Z3FC"
-      ],
-      "scope": "OVERSEAS",
-      "screen": true,
-      "type": "可见"
-    },
-    "z1fc_spec": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnRgebKSlvL9zYgAQ8GIwXwc",
-      "description": "Z1FC 海外标称 1920×1080、144 Hz",
-      "actions": [
-        "展示"
-      ],
-      "levels": [
-        "状态"
-      ],
-      "observations": [
-        "对应型号",
-        "参数可读"
-      ],
-      "avoid": "不能凭刷新率单独认定型号",
-      "models": [
-        "Z1FC"
-      ],
-      "scope": "OVERSEAS",
-      "screen": true,
-      "type": "可见"
-    },
-    "frame_mount": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnvafq7Ok3UihewKwUsfCb7J",
-      "description": "金属撑杆安装后稳定",
-      "actions": [
-        "打开支架"
-      ],
-      "levels": [
-        "闭环"
-      ],
-      "observations": [
-        "撑杆",
-        "插入后留置",
-        "停稳"
-      ],
-      "avoid": "不推断横竖感应或所有系列共用支架",
-      "models": [],
-      "scope": "VISUAL",
+      "scope": "ALL",
       "screen": false,
       "type": "可见"
     },
-    "frame_touch": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcn4lNudchUsMCfYAFudLldfc",
-      "description": "触控动作引起画面反馈",
-      "actions": [
-        "放大",
-        "缩小",
-        "点击",
-        "滑动",
-        "调亮",
-        "调暗"
-      ],
-      "levels": [
-        "闭环"
-      ],
-      "observations": [
-        "手势",
-        "反馈"
-      ],
-      "avoid": "不能由两根手指推断十点触控、远程传送或具体型号",
+    "screen_result": {
+      "category": "*",
+      "source": "user-provided",
+      "description": "画面或界面中出现可核对的操作结果",
+      "actions": ["操作", "展示"],
+      "levels": ["状态", "动作", "闭环"],
+      "observations": ["操作动作", "结果状态"],
+      "avoid": "不要把剪辑省略的等待时间或界面特效当作性能证明",
       "models": [],
-      "scope": "VISUAL",
+      "scope": "ALL",
       "screen": true,
       "type": "可见"
     },
-    "frame_rotate": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnrumoanda2VzlmSFNOSzHth",
-      "description": "转动后界面自动转正",
-      "actions": [
-        "自动旋转"
-      ],
-      "levels": [
-        "闭环"
-      ],
-      "observations": [
-        "转动前",
-        "转动过程",
-        "界面转正",
-        "无手动切换"
-      ],
-      "avoid": "单独的竖放或摆放不证明自动旋转",
+    "touch": {
+      "category": "*",
+      "source": "user-provided",
+      "description": "触碰或按键带来明确反馈",
+      "actions": ["点击", "滑动", "操作"],
+      "levels": ["闭环"],
+      "observations": ["操作手势", "反馈"],
+      "avoid": "不要从一次反馈推断触控点数、耐久或兼容性",
       "models": [],
-      "scope": "VISUAL",
-      "screen": true,
+      "scope": "ALL",
+      "screen": false,
       "type": "可见"
     },
-    "frame_send": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcn77i4HAaGkFhtl5rrqpYPm3",
-      "description": "App 发出的测试照片在相框上显示",
-      "actions": [
-        "远程发送"
-      ],
-      "levels": [
-        "闭环"
-      ],
-      "observations": [
-        "测试图",
-        "发送",
-        "同图接收"
-      ],
-      "avoid": "不证明免费、容量、速度或跨国距离。屏蔽真实账号及礼物码",
+    "movement": {
+      "category": "*",
+      "source": "user-provided",
+      "description": "产品或部件完成转动、展开或调整",
+      "actions": ["转动", "调整", "展示"],
+      "levels": ["动作", "闭环"],
+      "observations": ["调整前", "调整过程", "调整后"],
+      "avoid": "不要从摆放姿态推断自动功能",
       "models": [],
-      "scope": "VISUAL",
-      "screen": true,
+      "scope": "ALL",
+      "screen": false,
       "type": "可见"
-    },
-    "frame_offline": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnHUMGM7XVxkNstMLs0VFR8f",
-      "description": "断网后本地内容持续轮播",
-      "actions": [
-        "离线播放"
-      ],
-      "levels": [
-        "闭环"
-      ],
-      "observations": [
-        "离线状态",
-        "本地来源",
-        "连续切换"
-      ],
-      "avoid": "不能用插卡或静态照片代替离线播放证明",
-      "models": [],
-      "scope": "VISUAL",
-      "screen": true,
-      "type": "可见"
-    },
-    "frame_32": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnLJ1o7mZwFSLdAB2gkCj9uf",
-      "description": "D14 Pro 海外原生 3:2、2160×1440",
-      "actions": [
-        "展示"
-      ],
-      "levels": [
-        "状态"
-      ],
-      "observations": [
-        "对应型号",
-        "正面完整"
-      ],
-      "avoid": "勿用视频画幅估算屏幕比例或推断任意图片无裁切",
-      "models": [
-        "D14 Pro"
-      ],
-      "scope": "OVERSEAS",
-      "screen": true,
-      "type": "可见"
-    },
-    "cloud": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcn9DVhPJSBgfkVhwZxHYIQUc",
-      "description": "免费云空间、订阅和容量须另核市场条款",
-      "actions": [],
-      "levels": [],
-      "observations": [],
-      "avoid": "免费云空间、订阅和容量须另核市场条款",
-      "models": [],
-      "scope": "OVERSEAS",
-      "screen": false,
-      "type": "文档限定"
-    },
-    "award": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcntJidyBGmQuAi4gsSFcoMOb",
-      "description": "2026 红点奖限 Z3FC，不接受贴图自证",
-      "actions": [],
-      "levels": [],
-      "observations": [],
-      "avoid": "2026 红点奖限 Z3FC，不接受贴图自证",
-      "models": [],
-      "scope": "OVERSEAS",
-      "screen": false,
-      "type": "文档限定"
-    },
-    "frame_ai": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcn4xy3i75wjjEY4DUvrDWRfC",
-      "description": "现有档案不支持本地 AI 人脸分类",
-      "actions": [],
-      "levels": [],
-      "observations": [],
-      "avoid": "现有档案不支持本地 AI 人脸分类",
-      "models": [],
-      "scope": "OVERSEAS",
-      "screen": false,
-      "type": "禁止"
-    },
-    "frame_battery": {
-      "category": "相框",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnrumoanda2VzlmSFNOSzHth",
-      "description": "相框不作内置电池或脱电使用宣传",
-      "actions": [],
-      "levels": [],
-      "observations": [],
-      "avoid": "相框不作内置电池或脱电使用宣传",
-      "models": [],
-      "scope": "OVERSEAS",
-      "screen": false,
-      "type": "禁止"
-    },
-    "hdmi180": {
-      "category": "便携屏",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcn2jPloTmE7aVxhlwUAFBeUc",
-      "description": "不以 HDMI 连接证明 Z3FC 的 2.5K 180 Hz",
-      "actions": [],
-      "levels": [],
-      "observations": [],
-      "avoid": "不以 HDMI 连接证明 Z3FC 的 2.5K 180 Hz",
-      "models": [],
-      "scope": "OVERSEAS",
-      "screen": false,
-      "type": "禁止"
     }
   },
   "boundaries": [
     {
-      "category": "相框",
-      "rule": "D14 供电按批次读实机铭牌，禁止套用 D14 Pro",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnjq4P4O1MVnMFjNB2fKeJhu"
+      "category": "通用产品",
+      "rule": "型号、参数、性能、兼容性和市场口径必须来自本批次的产品资料或复核记录",
+      "source": "user-provided"
     },
     {
-      "category": "相框",
-      "rule": "D14 Pro 与 D14、D15、D16 不互代",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnMNMQBp5jNZkz4PQ6G4bZsc"
-    },
-    {
-      "category": "相框",
-      "rule": "U 盘限配 USB-A 接口的型号",
-      "source": "https://flg80bvn5i.feishu.cn/docx/FFnPdFU7BobL2pxNwiPc18uinnh#doxcnHUMGM7XVxkNstMLs0VFR8f"
-    },
-    {
-      "category": "便携屏",
-      "rule": "在当前十一款矩阵中仅 ZB1 标注内置电池",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnQdpOUpAqiIkXuoPbQ47bfb"
-    },
-    {
-      "category": "便携屏",
-      "rule": "磁吸皮套和一体式支架不能跨结构替用",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnk9tSU1ySZiGYahP4LKgXge"
-    },
-    {
-      "category": "便携屏",
-      "rule": "Z3FC 专属参数、奖章不得跨款引用",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnUhpEHu4veJ9tUCTPAg7SVe"
-    },
-    {
-      "category": "便携屏",
-      "rule": "先查设备视频输出能力，USB 数据速率不能独立判断",
-      "source": "https://flg80bvn5i.feishu.cn/docx/RPfNdb952oDkvrxs3LIcZYzunNg#doxcnsfAOA7FRAOWEgOHxtj1n1G"
+      "category": "通用产品",
+      "rule": "同一成片不得混用未经核对的型号、版本或拍摄场次",
+      "source": "user-provided"
     }
   ]
 }

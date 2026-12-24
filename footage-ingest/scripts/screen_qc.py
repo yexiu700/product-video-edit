@@ -1,4 +1,4 @@
-"""便携屏/相框屏区画质风险预检。
+"""画面区域画质风险预检。
 
 只依赖 Python 3.10+ 标准库和系统 FFmpeg/ffprobe。程序逐帧解码指定 ROI，
 不把视频帧全部载入内存，也不把自动检测结果当作人工放行结论。
@@ -564,7 +564,7 @@ def analyze(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="便携屏/相框屏区画质风险预检（结果不能替代人工复核）"
+        description="画面区域画质风险预检（结果不能替代人工复核）"
     )
     parser.add_argument("--media", required=True, help="只读视频文件")
     parser.add_argument("--roi", required=True, help="屏区归一化 x,y,w,h，例如 0.10,0.12,0.80,0.70")
