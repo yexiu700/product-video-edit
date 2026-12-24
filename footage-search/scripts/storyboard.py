@@ -173,7 +173,8 @@ def match(lib, parts, **defaults):
     )
 
 
-def timesheet(lib, answer, dest, fps=30, model=None):
+def timeline_rows(lib, answer, fps=30, model=None, *, verify_media=True):
+    """统一帧时基。批次预选可推迟媒体回读，正式导出和生产仍须验哈希。"""
     need(
         not examine(answer["segments"], lib.meta["rulebook"])["blocked"],
         "三轨、证据或连续性存在阻断项，先检查 p0.issues",
@@ -182,7 +183,6 @@ def timesheet(lib, answer, dest, fps=30, model=None):
         answer["total"] == answer["covered"] and answer["total"] > 0,
         "有未解决的意群，不能自动导出时间线",
     )
-    need(not dest.exists(), "时间线已存在，请另选文件名")
     rate = Fraction(str(fps))
     need(rate > 0, "帧率无效")
     out = []
@@ -207,7 +207,8 @@ def timesheet(lib, answer, dest, fps=30, model=None):
         a, b = pick["start_ms"], pick["end_ms"]
         for claim in seg["required_claims"] or [""]:
             lib.validate(r, market, a, b, model or c["verified_model"], claim)
-        need(digest(lib.path(r)) == r["sha256"], "切片哈希不符")
+        if verify_media:
+            need(digest(lib.path(r)) == r["sha256"], "切片哈希不符")
         out.append(
             [
                 prev,
@@ -230,31 +231,41 @@ def timesheet(lib, answer, dest, fps=30, model=None):
             ]
         )
         prev = end
+    return [dict(zip(TIMELINE_FIELDS, row, strict=True)) for row in out]
+
+
+TIMELINE_FIELDS = (
+    "入帧",
+    "出帧不含",
+    "源片ID",
+    "素材入秒",
+    "素材出秒",
+    "速度",
+    "分镜路径",
+    "市场",
+    "指定型号",
+    "所需卖点",
+    "版本ID",
+    "关键帧",
+    "意群",
+    "原文",
+    "衔接",
+    "花字",
+    "声音提示",
+)
+
+
+def write_timeline(rows, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("x", encoding="utf-8-sig", newline="") as fp:
-        writer = csv.writer(fp)
-        writer.writerow(
-            [
-                "入帧",
-                "出帧不含",
-                "源片ID",
-                "素材入秒",
-                "素材出秒",
-                "速度",
-                "分镜路径",
-                "市场",
-                "指定型号",
-                "所需卖点",
-                "版本ID",
-                "关键帧",
-                "意群",
-                "原文",
-                "衔接",
-                "花字",
-                "声音提示",
-            ]
-        )
-        writer.writerows(out)
+        writer = csv.DictWriter(fp, fieldnames=TIMELINE_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def timesheet(lib, answer, dest, fps=30, model=None):
+    need(not dest.exists(), "时间线已存在，请另选文件名")
+    write_timeline(timeline_rows(lib, answer, fps, model), dest)
 
 
 def validate_csv(lib, path, market, model="", verify=False):

@@ -11,6 +11,25 @@
 
 **已有查询快照的同事可以直接跳到 [查询与选镜](#查询与选镜)。** 只用本地实拍做粗剪时，可从[本地选镜](product-video-edit/references/selection.md)开始。该入口独立生成选镜计划，使用统一库时仍需核对市场、版本和卖点证据。
 
+## 一句话批量制作
+
+将四个技能并排放好，配置已复核的素材库后，可以直接对能读写文件和执行命令的多模态 Agent 说
+
+> 用国内竖屏实拍做 6 条便携屏广告，各换一个创意方向和前三秒，主体可以复用。先沿用已有合格镜头，接着上次进度做。分别告诉我出了几条、过审几条、其余卡在哪里。
+
+Agent 根据需求、实拍和产品事实写候选。当前项目没有固定镜数、台词或产品模板。只要求策划时生成分镜和缺口清单。要求制作时，Agent 接着做带字幕的静音预览，有对应配音和包装环境则生成待审成片。独立审片通过后才计入可交付数量。
+
+| 入口 | 作用 |
+| --- | --- |
+| [三秒开场](video-copywriting-playbook/references/openings.md) | 当前 Agent 写不同角度的开场，按首帧意图、动作落点、语速和实拍证据筛选 |
+| [统一 Storyboard 和命令](product-video-edit/references/campaign.md) | 只写一次共用主体。从同一份分镜生成时间线、字幕、导演稿和实拍底片 |
+| [批次差异](product-video-edit/references/diversity.md) | 比较实际前三秒来源、画面、台词和方向，显示落选原因。可选单变量实验 |
+| [生产脚本](product-video-edit/scripts/campaign.py) | 支持按版本续做、复用逐镜缓存、损坏检测、局部重做和汇总审核 |
+
+保持旧单条工作流可用。批处理依赖本仓库同版 `footage-search` 和 `product-video-edit` 并排放置。预览使用带 `libass`、`libx264` 的 FFmpeg 及对应语言字体，无需模型密钥或 Node.js。工作目录放在仓库外，项目数据库、路径、脚本、客户事实、审片记录、素材和渲染结果都留在本地。
+
+设计参考了 [ecommerce-video-skills 的开场思路](https://github.com/xianyu110/ecommerce-video-skills/blob/ade4c5914f9278a071c15f9a1f8da12cc6ce8181/skills/hook-3s-script/SKILL.md)与[分镜交接](https://github.com/xianyu110/ecommerce-video-skills/blob/ade4c5914f9278a071c15f9a1f8da12cc6ce8181/skills/selling-point-storyboard/SKILL.md)。实现沿用本项目的素材证据、选镜、时间线和交付检查，无需另装参考仓库。
+
 ## 从编导到交付
 
 从[编导交接示例](video-copywriting-playbook/references/production.md)开始。每个意群分别写口播、实际画面任务、花字、声音提示和衔接方式。实录时长确定后，把整份意群交给查询工具。三个阶段各有自己的通过条件。

@@ -36,6 +36,7 @@ runs/
 *.zip
 *.7z
 *.srt
+*.ass
 *.mp4
 *.mov
 *.m4v

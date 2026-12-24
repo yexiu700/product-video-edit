@@ -7,6 +7,10 @@ description: 查询已清洗产品视频素材、按口播与时长选镜、查�
 
 从本技能目录执行。查询使用本地 SQLite 和 Python 3.10+ 标准库。未指定数据库时依次查找环境变量 FOOTAGE_DB、技能目录 local.json 的 db、同级的 素材查询数据/library.sqlite3。也可在子命令前加 `--db "/path/library.sqlite3"`，用 `--media "/path/library"` 临时映射当前分镜库根。
 
+## 批量分镜交接
+
+批量创意按[统一分镜约定](../product-video-edit/references/campaign.md)交接。开场与主体组成整条后再运行原有 `storyboard.match` 和安全切点计算。`storyboard/v1` 随镜保留成片帧、原片与切片版本、选区、动作节点和卖点条件。选中前只查快照，实际制作需回读文件。缺失或未核镜头退回编导改写相应意群，禁止用近似候选补齐。
+
 ## 找素材
 
 直接使用下方命令或同名 MCP 工具。不要从数据库自行按文件总长截取前几秒。选段必须使用候选返回的 start_ms、end_ms，新切点重新执行 check。总长合格并不保证片头可用。
