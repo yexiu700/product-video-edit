@@ -1,9 +1,10 @@
 # 产品视频工作流
 
-用三个可独立调用的 Agent 技能，把拍摄原片整理为可查询的分镜库，再按口播选镜、校验时间线、制作和审看成片。内置便携屏与数码相框的产品规则。
+四个可独立使用的 Agent 技能覆盖编导写稿、拍摄素材入库、查询选镜和剪辑审片。内置便携屏与数码相框的产品规则。
 
 | 要做的事 | 技能入口 | 主要产出 |
 | --- | --- | --- |
+| 根据产品事实和目标市场写脚本 | [video-copywriting-playbook](video-copywriting-playbook/SKILL.md) | 国内或海外策略、口播、画面和花字三轨表 |
 | 清洗一批原片，补标市场，找出缺少的动作 | [footage-ingest](footage-ingest/SKILL.md) | 分镜文件、批次索引、P0 复核表、补拍清单 |
 | 按市场、型号、卖点和时长找素材 | [footage-search](footage-search/SKILL.md) | 本地 SQLite 快照、候选与备选、缺镜原因、时间线 CSV |
 | 按口播剪辑，制作动效、混音并审片 | [product-video-edit](product-video-edit/SKILL.md) | 选镜记录、导演稿、成片与审片报告 |
@@ -19,7 +20,7 @@ git clone https://github.com/yexiu700/product-video-edit.git
 Set-Location product-video-edit
 ```
 
-- **Codex** 将根目录下的 `footage-ingest`、`footage-search`、`product-video-edit` 三个文件夹并排复制到 `$CODEX_HOME/skills`，默认位置为 `~/.codex/skills`。复制前先检查是否已有同名版本。保留每个目录下的脚本、资源和说明。
+- **Codex** 将根目录下的 `video-copywriting-playbook`、`footage-ingest`、`footage-search`、`product-video-edit` 四个文件夹并排复制到 `$CODEX_HOME/skills`，默认位置为 `~/.codex/skills`。复制前先检查是否已有同名版本。保留每个目录下的脚本、资源和说明。
 - **其他 Agent** 让具备文件读写与命令执行能力的 Agent 读取相应的 `SKILL.md`。也可以直接运行下方命令。需要看画面、听声音的环节，应由有相应能力的 Agent 或人工复核。
 - **数据单独交接** 仓库包含[产品事实快照](footage-ingest/assets/product_facts.json)和飞书来源链接。阅读原文需要相应权限。拍摄原片、分镜库、查询数据库、历史记录和本机配置均需另外准备。建议把项目文件放在仓库以外。
 
