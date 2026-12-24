@@ -240,7 +240,57 @@ def check_composition(composition, safe_ms, duration_ms):
     )
 
 
+def physical_jump(a, b):
+    left = (a.get("physical") or {}).get("exit", {})
+    right = (b.get("physical") or {}).get("entry", {})
+    return any(left[k] != right[k] for k in left.keys() & right.keys())
+
+
+def check_physical(ev):
+    physical = ev.get("physical")
+    if physical is None:
+        return
+    require(isinstance(physical, dict) and set(physical) == {"entry", "exit"}, "需标记入镜、出镜状态")
+    for state in physical.values():
+        require(isinstance(state, dict), "物理状态须为对象")
+        for key, value in state.items():
+            require(re.fullmatch("[a-z][a-z_]{0,39}", key) and isinstance(value, str)
+                    and value == value.strip() and value.lower() not in ("", "unknown", "未知", "待定"),
+                    "物理状态用统一字段和已观察值，未知字段省略")
+
+
+def check_screen(ev, r):
+    qc = ev.get("screen_qc")
+    if qc is None:
+        return
+    require(isinstance(qc, dict) and qc.get("decision") in ("approved", "context", "hold"),
+            "屏幕复核结论须为 approved、context 或 hold")
+    require(isinstance(qc.get("note"), str) and qc["note"].strip() not in ("", "未知", "待定"),
+            "缺少屏区实际回看意见")
+    report = qc.get("report")
+    require(isinstance(report, dict) and report.get("schema") == "screen-qc/v1"
+            and report.get("status") == "needs_manual_review"
+            and report.get("sha256") == r["sha256"], "屏幕报告版本不匹配")
+    roi = report.get("roi")
+    require(isinstance(roi, dict) and isinstance(roi.get("normalized"), list)
+            and len(roi["normalized"]) == 4, "屏区参数不全")
+    x, y, w, h = roi["normalized"]
+    require(roi.get("valid") is True and all(type(t) in (int, float) for t in (x, y, w, h))
+            and 0 <= x < x + w <= 1.00000001 and 0 <= y < y + h <= 1.00000001, "屏区无效")
+    span = report.get("range")
+    require(isinstance(span, dict) and span.get("decoded_all_frames") is True
+            and type(span.get("frames_decoded")) is int and span["frames_decoded"] > 0
+            and span.get("frames_expected") == span["frames_decoded"]
+            and all(type(span.get(k)) in (int, float) for k in ("start_s", "end_s"))
+            and 0 <= span["start_s"] < span["end_s"], "屏幕报告缺少完整检测区间")
+    if qc["decision"] == "approved":
+        a, b = ev["safe_ms"]
+        require(round(1000 * span["start_s"]) <= a and round(1000 * span["end_s"]) >= b,
+                "屏区报告未覆盖安全区，缩小安全区或重新检测")
+
+
 def check_nodes(ev, r):
+    check_physical(ev)
     # 时间统一用已解码版本的片内毫秒。默认安全区内仍须完整保留核心区。
     kind = ev["level"]
     if ev.get("visible_person"):
@@ -275,6 +325,7 @@ def check_nodes(ev, r):
     )
     require(all(type(t) is int for t in (a, b, c, d, *marks.values())), "时间用整数毫秒")
     require(0 <= a <= c < d <= b <= r["duration_ms"], "切点超界或核心不在安全区内")
+    check_screen(ev, r)
     cut_mode = ev.get("cut_mode", "core")
     require(cut_mode in ("core", "flex"), "切片模式未知")
     if "min_hold_ms" in ev and ev["min_hold_ms"] is not None:
@@ -377,6 +428,8 @@ def qualify_claims(ev, model, r, facts):
             why = "证据等级或动作不足"
         elif not set(spec["observations"]).issubset(ev.get("observations", [])):
             why = "缺少对应观察项"
+        elif spec.get("screen") and (ev.get("screen_qc") or {}).get("decision") in ("context", "hold"):
+            why = "屏幕质量未获准作画面证据"
         elif ev.get("version_type") == "换屏" and spec.get("screen"):
             why = "换屏版不能证明屏幕表现"
         else:

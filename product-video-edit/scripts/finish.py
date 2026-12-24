@@ -24,10 +24,12 @@ def main():
     for name in ('plate','input','out'):p.add_argument(name,type=Path)
     p.add_argument('--scene',action='store_true',help='输入为已编排的完整 scene.json，跳过导演稿编译')
     p.add_argument('--preflight',action='store_true',help='只预排、检查并生成保守修订')
+    p.add_argument('--blind-package',action='store_true',help='在项目内生成隔离的首次观看包，不代填结论')
     p.add_argument('--no-repair',action='store_true',help='不自动采用保守修订')
     p.add_argument('--srt',type=Path)
     p.add_argument('--voice',type=Path)
     args,options=p.parse_known_args()
+    if args.blind_package and args.preflight:p.error('首次观看包需要已渲染的成片')
     if any(x in options for x in ('--mix-only','--check')):p.error('单独混音或检查请用 motion.py')
     if args.scene and args.srt:p.error('完整事件表不可再替换字幕')
     root=args.out
@@ -60,6 +62,8 @@ def main():
     run('review.py',render/'scene.json',root/'audit','--video',render/'final.mp4',review=True)
     report=load(root/'audit')
     if report['status']=='返工':return 2
+    if args.blind_package:
+        run('blind_review.py','package',render/'final.mp4',root/'blind','--run')
     print('待独立审片，先看成片和抽帧、听混音，依据实际证据填写 audit/scorecard.json。')
     return 0
 

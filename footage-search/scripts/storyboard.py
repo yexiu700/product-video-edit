@@ -1,10 +1,12 @@
-"""逐个意群选择真实时长，不把未解决的段落悄悄跳过。"""
+"""全片分配选镜，原序交付意群、备选、衔接风险和缺口。"""
 
 import csv
 import re
 from fractions import Fraction
 
+from allocation import allocate
 from catalogue import digest, need
+from continuity import examine, improve_links
 from selection import MARKETS
 
 
@@ -16,17 +18,28 @@ def match(lib, parts, **defaults):
     if isinstance(parts, str):
         parts = split_script(parts)
     need(isinstance(parts, list) and parts, "请传非空的口播数组或文案")
-    used = set()
-    groups = set()
-    chosen = set()
-    output = []
+    output_limit = int(defaults.get("limit", 5))
+    need(1 <= output_limit <= 1000, "limit 取值 1 到 1000")
+    # 检索池与对外备选上限分离，避免前一段占掉后一段唯一合格镜头。
+    pool_limit = min(1000, max(100, output_limit * 8, len(parts) * 20))
+    prepared = []
+    reports = []
     for i, part in enumerate(parts, 1):
         if isinstance(part, str):
             part = dict(text=part)
-        row = dict(part)
+        need(isinstance(part, dict), "每个意群须为文字或对象")
+        original = dict(part)
+        # 三轨字段交给全片连续性/隐含承诺审查，不污染素材召回。
+        link = original.get("link", "review")
+        overlay = original.get("overlay", "")
+        sound = original.get("sound", "")
+        row = {k: v for k, v in original.items() if k not in ("link", "overlay", "sound")}
         txt = row.pop("text", "")
         query = row.pop("query", txt)
-        need(isinstance(txt, str) and (txt.strip() or query.strip()), "意群内容为空")
+        need(
+            isinstance(txt, str) and isinstance(query, str) and (txt.strip() or query.strip()),
+            "意群内容为空",
+        )
         key = row.pop("id", i)
         # 关键词只帮助召回，原口播中的型号和功能要求必须保留。
         if query != txt:
@@ -49,6 +62,7 @@ def match(lib, parts, **defaults):
                 "no_chinese",
                 "languages",
                 "orientation",
+                "screen_verified",
             ):
                 if check.get(f):
                     row[f] = check[f]
@@ -65,56 +79,105 @@ def match(lib, parts, **defaults):
                     "languages",
                     "orientation",
                     "claim",
+                    "screen_verified",
                 )
             ),
             "意群不可覆盖项目条件",
         )
         opts.update(row)
-        opts["exclude"] = list(chosen)
-        opts.setdefault("limit", 5)
+        # 候选必须继续由 Library.find 按原有市场、证据、时长、版本规则产生。
+        opts["limit"] = pool_limit
         report = lib.find(query, **opts)
-        candidates = report["candidates"]
-        candidates.sort(
-            key=lambda c: (
-                c["source_id"] in used or bool(c["visual_group"] and c["visual_group"] in groups),
-                c["uses"] > 0,
-            )
-        )
-        pick = candidates[0] if candidates else None
-        if pick:
-            used.add(pick["source_id"])
-            groups.add(pick["visual_group"])
-            chosen.add(pick["clip_id"])
-        missing = (
-            ""
-            if pick
-            else (
-                "尚无该市场获准的实拍证明或时长不合适"
-                if report["required_claims"]
-                else "需补证、调整意群时长或补拍"
-            )
-        )
-        output.append(
+        prepared.append(
             dict(
                 id=key,
                 text=txt,
                 query=query,
-                target_ms=row.get("duration_ms"),
-                selected=pick,
-                alternatives=candidates[1:],
+                target_ms=opts.get("duration_ms"),
+                link=link,
+                overlay=overlay,
+                sound=sound,
+            )
+        )
+        reports.append(report)
+
+    allocation = allocate(reports)
+    changes = improve_links(prepared, allocation)
+    occupied = {v: k for k, v in allocation["assignment"].items()}
+    key_by_index = {i: seg["id"] for i, seg in enumerate(prepared)}
+
+    def public(candidate):
+        if not candidate:
+            return candidate
+        return {k: v for k, v in candidate.items() if not k.startswith("_")}
+
+    output = []
+    for i, (base, report) in enumerate(zip(prepared, reports)):
+        pool = allocation["candidates"][i]
+        selected_id = allocation["assignment"].get(i)
+        pick = next((x for x in pool if x.get("clip_id") == selected_id), None)
+        alternatives = []
+        max_alternatives = output_limit - int(bool(selected_id))
+        for candidate in pool:
+            if len(alternatives) >= max_alternatives:
+                break
+            clip_id = candidate.get("clip_id")
+            if not clip_id or clip_id == selected_id:
+                continue
+            alternative = public(candidate)
+            if clip_id in occupied:
+                alternative["reserved_for"] = key_by_index[occupied[clip_id]]
+            alternatives.append(alternative)
+        block = allocation["blocked"].get(i)
+        if selected_id:
+            missing = ""
+        elif block and block["occupied"]:
+            details = "、".join(
+                f"{x['clip_id']}→意群 {key_by_index.get(x['by'], x['by'] + 1)}"
+                for x in block["occupied"]
+            )
+            missing = block["reason"] + "（" + details + "）"
+        else:
+            missing = (
+                "尚无该市场获准的实拍证明或时长不合适"
+                if report.get("required_claims")
+                else "需补证、调整意群时长或补拍"
+            )
+        output.append(
+            dict(
+                base,
+                selected=public(pick),
+                alternatives=alternatives,
                 market=report["market"],
-                required_claims=report["required_claims"],
+                required_claims=report.get("required_claims", []),
                 gap=missing,
-                related=report["related"],
-                excluded=report["excluded"],
+                related=report.get("related", [])[:output_limit],
+                excluded=report.get("excluded", {}),
+                candidate_pool_count=len(pool),
+                allocation_reason=(block or {}).get("reason", "") if not selected_id else "",
             )
         )
     return dict(
-        total=len(output), covered=sum(bool(r["selected"]) for r in output), segments=output
+        total=len(output),
+        covered=sum(bool(r["selected"]) for r in output),
+        segments=output,
+        p0=examine(output, lib.meta["rulebook"]),
+        allocation=dict(
+            strategy="max-coverage-min-cost",
+            candidate_pool_limit=pool_limit,
+            pool_sizes=allocation["pool_sizes"],
+            initial_cost=allocation["cost"],
+            continuity_changes=changes,
+            blocked=allocation["blocked"],
+        ),
     )
 
 
 def timesheet(lib, answer, dest, fps=30, model=None):
+    need(
+        not examine(answer["segments"], lib.meta["rulebook"])["blocked"],
+        "三轨、证据或连续性存在阻断项，先检查 p0.issues",
+    )
     need(
         answer["total"] == answer["covered"] and answer["total"] > 0,
         "有未解决的意群，不能自动导出时间线",
@@ -161,6 +224,9 @@ def timesheet(lib, answer, dest, fps=30, model=None):
                 min(end - 1, prev + round(pick["node_offset_ms"] * float(rate) / (1000 * speed))),
                 seg["id"],
                 seg["text"],
+                seg.get("link", "review"),
+                seg.get("overlay", ""),
+                seg.get("sound", ""),
             ]
         )
         prev = end
@@ -183,6 +249,9 @@ def timesheet(lib, answer, dest, fps=30, model=None):
                 "关键帧",
                 "意群",
                 "原文",
+                "衔接",
+                "花字",
+                "声音提示",
             ]
         )
         writer.writerows(out)

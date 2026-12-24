@@ -31,6 +31,8 @@ python -X utf8 scripts/search.py sequence --market CN --count 5
 
 ## 按文案选镜
 
+按整条口播共同分配候选，优先保留只有一处能用的证据镜头。按[意群交接与连续性](references/continuity.md)填写真实衔接意图、花字和声音。区分匹配覆盖、三个轨道的审核结果和成片审查。需要通过屏区复核时用 `--screen-verified`，不放宽限定用途。
+
 ```text
 python -X utf8 scripts/search.py match --text "经常出差，屏幕不够用，双屏办公。" --market CN --category 便携屏
 python -X utf8 scripts/search.py --out "/work/候选.json" match --script "/work/意群.json" --market CN --category 便携屏 --orientation 竖屏 --fps 30 --timeline "/work/时间线.csv"

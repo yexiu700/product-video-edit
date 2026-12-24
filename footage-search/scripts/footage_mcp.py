@@ -41,6 +41,7 @@ def search_clips(
     limit: int = 5,
     discover: bool = False,
     unused_days: int | None = None,
+    screen_verified: bool = False,
 ) -> dict:
     """按市场、文案、型号与时长选镜。只允许 candidates 进入剪辑。related 仅供补证。"""
     args = locals().copy()
@@ -59,6 +60,7 @@ def match_script(
     no_people: bool = False,
     no_chinese: bool = False,
     limit: int = 3,
+    screen_verified: bool = False,
 ) -> dict:
     """按意群选镜。每段可给 text、query、duration_ms、accent_ms、claim，返回建议切点与缺口。"""
     with library() as lib:
@@ -72,6 +74,7 @@ def match_script(
             no_people=no_people,
             no_chinese=no_chinese,
             limit=limit,
+            screen_verified=screen_verified,
         )
 
 
@@ -84,10 +87,13 @@ def check_coverage(
     model: str = "",
     no_people: bool = False,
     no_chinese: bool = False,
+    screen_verified: bool = False,
 ) -> dict:
     """按实际意群逐个检查能否覆盖。仅给出简表，不创建视频。"""
-    report = match_script(segments, market, category, orientation, model, no_people, no_chinese)
+    report = match_script(segments, market, category, orientation, model, no_people, no_chinese,
+                          screen_verified=screen_verified)
     return dict(
+        p0=report["p0"],
         covered=report["covered"],
         total=report["total"],
         details=[

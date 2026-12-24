@@ -183,11 +183,17 @@ def main():
     find.add_argument("--claim")
     find.add_argument("--role")
     find.add_argument("--unused-days", type=int)
+    find.add_argument("--screen-verified", action="store_true")
     audit = subs.add_parser("check")
     audit.add_argument("csv", type=Path)
     audit.add_argument("--fps", required=True)
     audit.add_argument("--video", type=Path)
     audit.add_argument("--verify-media", action="store_true")
+    audit.add_argument("--out", type=Path, help="保存到新的 JSON 报告文件")
+    audit.add_argument("--strict", action="store_true", help="回读素材，未取得剪辑审查结论时返回 2")
+    review = audit.add_mutually_exclusive_group()
+    review.add_argument("--review-template", type=Path, help="生成绑定本版的三轨审查表")
+    review.add_argument("--review", type=Path, help="核对已填妥的审查表")
     for sub in (find, audit):
         sub.add_argument("--market", choices=["CN", "NA", "EU", "JP", "SEA"])
         sub.add_argument("--model")
@@ -209,6 +215,10 @@ def main():
                 "verb",
                 "unused_days",
                 "verify_media",
+                "screen_verified",
+                "strict",
+                "review_template",
+                "review",
             )
         ):
             parser.error("指定旧索引时不接受 P0 校验条件，请使用统一库")
@@ -246,12 +256,27 @@ def main():
                         yield dict(r, path=str(lib.path(r)))
 
                 report = check(approved(), args)
+                args.verify_media = args.verify_media or args.strict
                 errors, warnings = validate_csv(
                     lib, args.csv, args.market, args.model, args.verify_media
                 )
                 report["errors"].extend(errors)
                 report["warnings"].extend(warnings)
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+                if not report["errors"]:
+                    from edit_audit import audit as audit_edit
+
+                    report["p0"] = audit_edit(lib, args)
+                    report["verified_media"] = args.verify_media
+                    if report["p0"]["status"] == "返工":
+                        report["errors"].append("三轨、证据或连续性存在阻断项，详见 p0")
+    encoded = json.dumps(report, ensure_ascii=False, indent=2)
+    if getattr(args, "out", None):
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        with args.out.open("x", encoding="utf8") as out:
+            out.write(encoded + "\n")
+    print(encoded)
+    if not report.get("errors") and getattr(args, "strict", False) and report["p0"]["status"] != "通过":
+        return 2
     return 1 if report.get("errors") else 0
 
 

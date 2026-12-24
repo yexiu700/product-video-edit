@@ -11,6 +11,18 @@
 
 **已有查询快照的同事可以直接跳到 [查询与选镜](#查询与选镜)。** 只用本地实拍做粗剪时，可从[本地选镜](product-video-edit/references/selection.md)开始。该入口独立生成选镜计划，使用统一库时仍需核对市场、版本和卖点证据。
 
+## 从编导到交付
+
+从[编导交接示例](video-copywriting-playbook/references/production.md)开始。每个意群分别写口播、实际画面任务、花字、声音提示和衔接方式。实录时长确定后，把整份意群交给查询工具。三个阶段各有自己的通过条件。
+
+| 阶段 | P0 检查 | 遇到问题时 |
+| --- | --- | --- |
+| 清洗 | [屏幕画质](footage-ingest/references/screen-qc.md)预检过曝、亮度跳变、横纹和细密纹理。复核时记录[入镜和出镜状态](footage-ingest/references/physical.md) | 限定情境展示、换片或回原片重选 |
+| 选镜 | [全片分配](footage-search/references/edit.md)优先覆盖最多意群，保留稀缺镜头。[衔接检查](footage-search/references/continuity.md)比较物体状态和三轨形成的承诺 | 查组合占用、跳变和证据缺口，再判断是否补拍 |
+| 剪辑 | [审核表](product-video-edit/references/handoff.md)绑定实际时间线和成片。[独立盲审](product-video-edit/references/blind-review.md)先看前三秒，再看有声版和静音版 | 初看者和主创分开作答，未答保持待审，返工后重新核对版本 |
+
+**覆盖率只说明选到了多少镜头。** 旧库缺失的物理状态和屏区检查保留为未知，无需重切原片。补标后刷新本地库才能按新字段筛选。程序不会自动验证观察者是否看过视频。
+
 ## 安装与迁移
 
 以下示例使用 PowerShell，均从仓库根目录运行。各技能的 `SKILL.md` 示例从各自的技能目录运行。macOS 和 Linux 可用 `python3`，按当前终端调整路径及环境变量。
@@ -39,6 +51,7 @@ Set-Location product-video-edit
 ```powershell
 $demo = Join-Path ([IO.Path]::GetTempPath()) ("footage-" + [guid]::NewGuid().ToString("N"))
 $testDb = Join-Path $demo "db/library.sqlite3"
+python -X utf8 -m unittest discover -s tests -v
 python -X utf8 footage-ingest/scripts/ingest.py doctor
 python -X utf8 footage-ingest/scripts/selftest.py --work "$demo/ingest"
 python -X utf8 footage-ingest/scripts/p0_selftest.py --work "$demo/p0"
@@ -46,7 +59,7 @@ python -X utf8 footage-search/scripts/search.py --db "$testDb" refresh --library
 python -X utf8 footage-search/scripts/search.py --db "$testDb" stats
 ```
 
-两个自检应分别显示通过。最后的统计应有 **3 条原片、4 个分镜、2 个待复核、0 个可直接选用**。P0 自检使用独立样本，未向这个演示库提交复核表，因此基础切片不会自动进入剪辑候选。
+单元测试会跳过未指定专用快照的高铁实库用例。两个自检应分别显示通过。最后的统计应有 **3 条原片、4 个分镜、2 个待复核、0 个可直接选用**。P0 自检使用独立样本，未向这个演示库提交复核表，因此基础切片不会自动进入剪辑候选。
 
 ## 清洗与入库
 
@@ -92,8 +105,8 @@ python -X utf8 footage-search/scripts/search.py find 手机投屏 --market CN --
 
 ```json
 [
-  {"id":"A","text":"经常出差","query":"出差办公","duration_ms":3000},
-  {"id":"B","text":"双屏办公","query":"双屏办公","claim":"display","duration_ms":3200,"accent_ms":1600}
+  {"id":"A","text":"出差坐高铁","query":"出差办公","duration_ms":3000,"overlay":"在路上","sound":"车厢环境声"},
+  {"id":"B","text":"双屏办公","query":"双屏办公","claim":"display","duration_ms":3600,"link":"montage","overlay":"两块屏幕","sound":""}
 ]
 ```
 
@@ -102,7 +115,7 @@ $work = "D:/视频工作"
 python -X utf8 footage-search/scripts/search.py --out "$work/候选.json" match --script "$work/意群.json" --market CN --category 便携屏 --fps 30 --timeline "$work/时间线.csv"
 ```
 
-每次选择未占用的输出路径。所有意群都有明确时长且找到合格镜头才会生成 CSV。缺镜时先看候选文件中记录的原因。生成后回读媒体，按相同市场和帧率校验。
+每次使用未占用的输出路径。所有意群都有明确时长、合格镜头且无已知阻断才会生成 CSV。缺镜看 `segments[].gap`，有镜头仍未导出时检查 `p0.issues`。生成后回读媒体，按相同市场和帧率校验。
 
 ```powershell
 python -X utf8 product-video-edit/scripts/clips.py check "$work/时间线.csv" --fps 30 --market CN --verify-media
@@ -116,3 +129,14 @@ python -X utf8 product-video-edit/scripts/finish.py "$work/clean.mp4" "$work/bri
 ```
 
 已有运行环境时省略 `--install`。渲染后观看 `首版/render/final.mp4`，检查动作、字幕和卖点证据，单听人声与拟音，再据实填写 `首版/audit/scorecard.json`。脚本校验无法判断口播是否被画面证明。审片出现否决项或低于 85 分时返工。
+
+## 成片交付
+
+在 `finish.py` 渲染命令上加 `--blind-package`，或对已有成片单独运行以下命令。审片包只去除文件名和用户元数据带来的提示，画面、屏幕内容和人声保持可见可听，仍需按素材授权控制访问。
+
+```powershell
+python -X utf8 product-video-edit/scripts/blind_review.py package "$work/首版/render/final.mp4" "$work/独立初看" --run
+python -X utf8 product-video-edit/scripts/blind_review.py verify "$work/独立初看"
+```
+
+首次核验没有独立回答时会返回待审。按[完整交付步骤](product-video-edit/references/handoff.md)填写三轨复核表、独立初看回答及主创意见，回读最终媒体，再用 `delivery.py` 汇总剪辑证据、七项评分和盲审。任何报告绑定的成片版本不同都会阻止交付。

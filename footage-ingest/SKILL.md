@@ -30,6 +30,8 @@ python -X utf8 scripts/ingest.py scan --job "/work/b03" --preview 40
 
 ## 取片与复核
 
+对同一操作的多个机位，记录[物理状态和屏幕用途](references/physical.md)。便携屏和相框用于证明显示效果前，先在实际屏区做[画质预检](references/screen-qc.md)，再核对原分辨率画面。旧记录缺失的检查保持未知，禁止批量补成通过。
+
 每段都按 [市场判定与旧库补标](references/market.md) 复核。来源目录只记录拍摄渠道。原片含手部操作和无人展示时，按画面变化切段。明确限制优先，未确认或仍需本地化的分镜保留在审核区。只补旧库市场时，直接用该文档中的 `merge` 流程，无需重新切片。
 
 1. 运行 `python -X utf8 scripts/ingest.py prepare --job "/work/b03"`。用原片 SHA-256 排除批内及旧库重复。查看 `selected.jsonl`、`skipped.jsonl`。不足时在原 picks 后追加同范围候选再运行，不能擅自跨品类凑数。

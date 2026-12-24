@@ -27,6 +27,7 @@ def options(cmd):
     cmd.add_argument("--languages", nargs="+")
     cmd.add_argument("--no-people", action="store_true")
     cmd.add_argument("--no-chinese", action="store_true")
+    cmd.add_argument("--screen-verified", action="store_true", help="仅选人工确认屏幕可作证据的分镜")
     cmd.add_argument("--duration-ms", type=int)
     cmd.add_argument("--min-seconds", type=float)
     cmd.add_argument("--speed", type=float)
@@ -118,7 +119,7 @@ def cli(argv=None):
                 fps = args.pop("fps")
                 result = match(lib, text or load(script), **args)
                 if timeline:
-                    if result["covered"] == result["total"]:
+                    if result["covered"] == result["total"] and not result["p0"]["blocked"]:
                         timesheet(lib, result, timeline, fps, args.get("model"))
                         result["timeline"] = str(timeline)
                     else:

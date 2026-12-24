@@ -311,7 +311,11 @@ class Library:
             )
         else:
             need(r["purpose"] == "通用画面", "需明确指定已核实的型号")
+        screen = ((r.get("review") or {}).get("screen_qc") or {}).get("decision")
+        need(screen != "hold", "屏幕画质暂缓使用")
         need(not claim or market in r["claim_markets"].get(claim, []), "该市场的卖点证据不足")
+        if claim and self.meta["rulebook"]["claims"][claim].get("screen"):
+            need(screen != "context", "此分镜限环境展示")
         need(valid_cut(r, start, end), "切点超界、过短或破坏动作核心")
         if verify:
             need(digest(self.path(r)) == r["sha256"], "切片发生变化，重新审核")
@@ -372,6 +376,10 @@ class Library:
                 continue
             if r["state"] == "blocked":
                 skip["型号或内容暂缓"] += 1
+                continue
+            screen = (e.get("screen_qc") or {}).get("decision")
+            if screen == "hold" or (o.get("screen_verified") and screen != "approved"):
+                skip["屏幕质量未通过指定条件"] += 1
                 continue
             if why := match_fields(r, o):
                 skip[why] += 1
@@ -511,6 +519,10 @@ class Library:
                 uses=count,
                 path=str(self.path(r)),
                 composition=e.get("composition"),
+                physical=e.get("physical"),
+                screen_quality=screen or "unknown",
+                setup=e.get("setup"),
+                session=e.get("session"),
             )
             if offset is not None:
                 result["accent_error_ms"] = round((cut["node_offset_ms"] - offset) / speed)

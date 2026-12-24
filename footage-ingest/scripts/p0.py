@@ -28,6 +28,7 @@ from p0_rules import (
     check_nodes,
     identity,
     model_hint,
+    physical_jump,
     qualify_claims,
     recover,
     scene_hint,
@@ -318,6 +319,8 @@ def run(args):
                     nodes_ms={},
                     cut_mode="core",
                     composition=None,
+                    physical=None,
+                    screen_qc=None,
                     continuous=False,
                     model="",
                     model_method="NONE",
@@ -347,6 +350,11 @@ def run(args):
                 fp = args.job / "ready" / (cid + ".mp4")
                 require(file_hash(fp) == r["sha256"], "本地切片已变化 " + cid)
         supported, denied = qualify_claims(ev, verified, r, facts)
+        screening = (ev.get("screen_qc") or {}).get("decision")
+        if screening == "hold" and allow:
+            item = rejected(r, sha, ev["screen_qc"]["note"], "屏幕待修复")
+            item.update(reason_code="屏幕待修复", next_action="重切、重拍或复核画质后另交完整复核行")
+            queue.append(item)
         # 冲突原片或特定型号证据（如有型号的铭牌、手册）不能降级作任意型号画面。
         specific = ev.get("model_method") in ("PLATE", "LABEL", "MANUAL", "BATCH_RECORD") or any(
             facts["claims"][k].get("models") for k in supported
@@ -360,6 +368,7 @@ def run(args):
         ready = bool(
             allow
             and ev
+            and screening != "hold"
             and sha not in conflicts
             and (args.media or args.job)
             and (ev["decision"] == "通用画面" or (ev["decision"] == "仅本型号" and verified))
@@ -464,6 +473,7 @@ def run(args):
             or any(
                 a["order"] + 1 != b["order"]
                 or a["after"] != b["before"]
+                or physical_jump(a, b)
                 or a["after"] in ("未知", "待定", "不详", "UNKNOWN")
                 for (a, _), (b, _) in pairwise(seq)
             )
@@ -529,6 +539,8 @@ def run(args):
         checked=len(marked),
         pending=len(templates),
         candidates=len(candidates),
+        physical_checked=sum(1 for e in marked.values() if e.get("physical") and any(e["physical"].values())),
+        screen_counts=Counter((e.get("screen_qc") or {}).get("decision", "unknown") for e in marked.values()),
         recovery=Counter(q["reason_code"] for q in queue),
         verified_sequences=len(sequences),
     )
